@@ -34,7 +34,7 @@ import { enzymes, publicationsById } from '../lib/data';
               <dd>{e.metal}</dd>
             </div>
             <div>
-              <dt>Structure</dt>
+              <dt>Crystal structure (by others)</dt>
               <dd>
                 <a href={e.pdbUrl} rel="noopener">
                   RCSB PDB {e.pdbId}
@@ -56,9 +56,10 @@ import { enzymes, publicationsById } from '../lib/data';
   })}
 </div>
 <p class="fig-caption enzyme-attrib">
-  Structures are representative crystal structures of the wild-type scaffolds, retrieved from the
-  RCSB PDB at runtime and not deposited as part of this work. Metal centers are highlighted; drag to
-  rotate.
+  These are the published wild-type crystal structures of the enzyme scaffolds, determined by other
+  groups (cited on each card) and loaded from the RCSB PDB at runtime. They illustrate the proteins
+  engineered in this work and are not original structural work. Metal centers are highlighted; drag
+  to rotate.
 </p>
 
 <style>

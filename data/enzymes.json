@@ -19,7 +19,7 @@
   {
     "id": "cpah",
     "name": "Phenylalanine hydroxylase",
-    "abbrev": "cPAH",
+    "abbrev": "CvPAH",
     "organism": "Chromobacterium violaceum",
     "metal": "Nonheme Fe(II), copper-substituted in this work",
     "pdbId": "1LTV",

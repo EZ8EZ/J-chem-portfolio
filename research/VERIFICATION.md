@@ -128,7 +128,7 @@ the site.
 | Enzyme                            | Used in                                                             | PDB  | Organism                    | Source                                                                    |
 | --------------------------------- | ------------------------------------------------------------------- | ---- | --------------------------- | ------------------------------------------------------------------------- |
 | Hydroxymandelate synthase (AoHMS) | trifluoromethylation work (jacs.4c14310, jacs.4c18532, mie chapter) | 2R5V | _Amycolatopsis orientalis_  | Brownlee et al., Biochemistry 2008; https://www.rcsb.org/structure/2R5V   |
-| Phenylalanine hydroxylase (cPAH)  | Cu-substituted C–N coupling (science.adt5986)                       | 1LTV | _Chromobacterium violaceum_ | Erlandsen et al., J. Mol. Biol. 2002; https://www.rcsb.org/structure/1LTV |
+| Phenylalanine hydroxylase (CvPAH)  | Cu-substituted C–N coupling (science.adt5986)                       | 1LTV | _Chromobacterium violaceum_ | Erlandsen et al., J. Mol. Biol. 2002; https://www.rcsb.org/structure/1LTV |
 
 Both are the exact enzyme/organism pairs named in his papers (AoHMS is the
 A. orientalis hydroxymandelate synthase; the Science paper uses C. violaceum
