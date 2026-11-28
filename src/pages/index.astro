@@ -5,6 +5,7 @@ import ThemeCard from '../components/ThemeCard.astro';
 import Timeline from '../components/Timeline.astro';
 import MoleculeCard from '../components/MoleculeCard.astro';
 import StructureFigure from '../components/StructureFigure.astro';
+import EnzymeScaffolds from '../components/EnzymeScaffolds.astro';
 import { profile, themes, skills, awards, publicationsByYear, moleculesById } from '../lib/data';
 
 const heroMol = moleculesById.get('togni-ii');
@@ -81,14 +82,22 @@ const selected = publicationsByYear
     </div>
   </section>
 
+  <!-- Enzyme scaffolds (interactive 3D) -->
+  <section class="section" id="scaffolds">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Enzyme scaffolds"
+        title="The proteins behind the chemistry"
+        lede="These nonheme iron enzymes are the starting points. Directed evolution and metal substitution remodel their active sites to catalyze reactions they were never selected for."
+      />
+      <EnzymeScaffolds />
+    </div>
+  </section>
+
   <!-- Timeline as reaction scheme -->
   <section class="section" id="timeline">
     <div class="container">
-      <SectionHeader
-        eyebrow="Trajectory"
-        title="Training, drawn as a scheme"
-        lede="Institutions as reagents, advisors and years as conditions."
-      />
+      <SectionHeader eyebrow="Training" title="Education and appointments" />
       <Timeline />
     </div>
   </section>
@@ -228,6 +237,8 @@ const selected = publicationsByYear
       )}
     </div>
   </section>
+
+  <script is:inline src="/js/viewer3d.js" defer></script>
 
   <style>
     .narrow {

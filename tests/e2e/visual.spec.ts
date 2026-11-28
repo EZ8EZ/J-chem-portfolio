@@ -14,6 +14,10 @@ for (const p of pages) {
     test.skip(testInfo.project.name !== 'desktop', 'baselines captured on desktop only');
     await page.goto(p.path, { waitUntil: 'networkidle' });
     await page.waitForTimeout(200);
-    await expect(page).toHaveScreenshot(`${p.name}.png`, { fullPage: true });
+    // 3D viewers (WebGL) are not pixel-deterministic; mask them.
+    await expect(page).toHaveScreenshot(`${p.name}.png`, {
+      fullPage: true,
+      mask: [page.locator('[data-viewer3d]')],
+    });
   });
 }
