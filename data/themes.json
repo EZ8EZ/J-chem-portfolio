@@ -2,9 +2,9 @@
   {
     "id": "trifluoromethylation",
     "title": "Enzymatic trifluoromethylation",
-    "question": "No natural enzyme forms a C\u2013CF3 bond. Can a protein be taught to generate and control trifluoromethyl radicals?",
-    "approach": "Directed evolution of hydroxymandelate synthase (AoHMS), a nonheme iron oxygenase, using hypervalent iodine(III) reagents as CF3 radical sources and a Staudinger-ligation high-throughput screen to read out activity.",
-    "result": "Engineered variants generate CF3 radicals inside the active site and add them enantioselectively across alkenes, giving difunctionalized and lactone products with high efficiency and enantiocontrol.",
+    "question": "No natural enzyme is known to form a C–CF3 bond, which raises the question of whether a protein scaffold can be engineered to generate and control trifluoromethyl radicals.",
+    "approach": "The approach applies directed evolution to hydroxymandelate synthase (AoHMS), a nonheme iron oxygenase, using hypervalent iodine(III) reagents as CF3 radical precursors and a Staudinger-ligation high-throughput screen to read out activity.",
+    "result": "Engineered variants generate CF3 radicals within the active site and add them enantioselectively across alkenes, affording difunctionalized and lactone products with high efficiency and enantiocontrol.",
     "papers": ["zhang-2024-cf3-radicals", "zhang-2025-mie-chapter"],
     "techniques": [
       "Directed evolution",
@@ -16,27 +16,27 @@
   {
     "id": "metal-substitution",
     "title": "Metal substitution for new reactivity",
-    "question": "The native iron center limits what these enzymes can do. What happens when it is swapped for another metal?",
-    "approach": "Replacing the catalytic iron of nonheme scaffolds with copper, then evolving the active site to harness the substituted metal's distinct reactivity for alkene oxyfunctionalization and radical coupling.",
-    "result": "Copper-substituted enzymes catalyze enantioselective oxytrifluoromethylation to build lactones bearing quaternary stereocenters, reactivity the iron form cannot access.",
+    "question": "The native iron center constrains what these enzymes can catalyze, which motivates replacing the catalytic metal.",
+    "approach": "Substitution of the catalytic iron of nonheme scaffolds with copper, followed by active-site evolution, harnesses the distinct reactivity of the non-native metal for alkene oxyfunctionalization and radical coupling.",
+    "result": "Copper-substituted enzymes catalyze enantioselective oxytrifluoromethylation to form lactones bearing quaternary stereocenters, reactivity the iron form cannot access.",
     "papers": ["zhang-2025-oxytrifluoromethylation", "shen-2025-cn-coupling"],
     "techniques": ["Metalloprotein engineering", "Directed evolution", "Biocatalysis"]
   },
   {
     "id": "cn-coupling",
-    "title": "Photobiocatalytic C\u2013N and C\u2013S coupling",
-    "question": "Can enzymes perform the transition-metal radical couplings that have dominated synthetic methodology for a decade?",
-    "approach": "Merging an organic photoredox catalyst with copper- or nickel-reconstituted nonheme enzymes to run enantioconvergent benzylic C\u2013N coupling and nickel-catalyzed C\u2013S coupling via ligand-to-metal charge transfer.",
-    "result": "Photobiocatalytic systems achieve enantioconvergent decarboxylative amination and aryl C\u2013S bond formation, extending non-natural biocatalysis to copper and nickel radical chemistry.",
+    "title": "Photobiocatalytic C–N and C–S coupling",
+    "question": "Transition-metal radical couplings have become central to synthetic methodology over the past decade; whether enzymes can be adapted to perform them is a largely open question.",
+    "approach": "Merging an organic photoredox catalyst with copper- or nickel-reconstituted nonheme enzymes enables enantioconvergent benzylic C–N coupling and nickel-catalyzed C–S coupling through ligand-to-metal charge transfer.",
+    "result": "These photobiocatalytic systems achieve enantioconvergent decarboxylative amination and aryl C–S bond formation, extending non-natural biocatalysis to copper- and nickel-based radical chemistry.",
     "papers": ["shen-2025-cn-coupling", "wang-2026-cs-coupling"],
     "techniques": ["Photoredox catalysis", "Protein engineering", "Biocatalysis"]
   },
   {
     "id": "organometallic-catalysis",
     "title": "Organometallic catalyst design",
-    "question": "How does ligand architecture control early-transition-metal catalysts?",
-    "approach": "Synthesis and study of niobium and tantalum trianionic pincer complexes as precatalysts, with single-crystal X-ray characterization, during undergraduate research at the University of Florida.",
-    "result": "The complexes act as precatalysts for ring-opening metathesis polymerization of norbornene, an early grounding in mechanism, synthesis, and structural characterization.",
+    "question": "How does ligand architecture govern the reactivity of early-transition-metal catalysts?",
+    "approach": "Undergraduate research at the University of Florida comprised the synthesis and single-crystal X-ray characterization of niobium and tantalum trianionic pincer complexes.",
+    "result": "These complexes serve as precatalysts for the ring-opening metathesis polymerization of norbornene, providing early grounding in mechanism, synthesis, and structural characterization.",
     "papers": ["venkatramani-2016-pincer-romp"],
     "techniques": ["Organometallic synthesis", "X-ray crystallography", "ROMP"]
   }
