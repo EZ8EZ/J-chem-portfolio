@@ -181,7 +181,7 @@ function roleOf(p: (typeof selected)[number]) {
                 </td>
                 <td>
                   <span class="cv-role">{s.role}</span>, {s.institution}
-                  <span class="cv-adv"> — {s.advisor}</span>
+                  <span class="cv-adv"> · {s.advisor}</span>
                   <span class="cv-note">{s.summary}</span>
                 </td>
               </tr>
@@ -221,7 +221,7 @@ function roleOf(p: (typeof selected)[number]) {
               <a href={`https://doi.org/${p!.doi}`} rel="noopener">
                 doi:{p!.doi}
               </a>
-              <span class="ref-role"> — {roleOf(p)}</span>
+              <span class="ref-role"> · {roleOf(p)}</span>
             </li>
           );
         })}
