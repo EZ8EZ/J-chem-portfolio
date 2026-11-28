@@ -1,0 +1,47 @@
+name: Weekly sync
+
+# Weekly: refresh citation counts, check for new works on ORCID/OpenAlex, and
+# re-run the external link check. If anything changed, open a PR — it never
+# pushes to main, and it never auto-publishes unverified works (sync:pubs only
+# writes a review file).
+
+on:
+  schedule:
+    - cron: '41 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Refresh citation counts
+        run: npm run sync:citations
+      - name: Check for new works (writes review file only)
+        run: npm run sync:pubs
+      - name: Create pull request if anything changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/weekly-sync
+          commit-message: 'chore: weekly citation + works sync'
+          title: 'Weekly sync: citations and candidate works'
+          body: |
+            Automated weekly sync.
+
+            - Citation counts refreshed from OpenAlex (`data/citations.json`).
+            - Candidate new works, if any, are listed in `research/SYNC_REVIEW.md`.
+              These are NOT added to the site; each must pass the Phase 1
+              verification rules before being added by hand.
+          labels: automated, sync
+          delete-branch: true

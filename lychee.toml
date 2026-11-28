@@ -1,0 +1,32 @@
+# External link checking (lychee). Internal links are gated separately by
+# scripts/check-links.mjs, which fails the build on any broken internal target.
+#
+# The excluded hosts below routinely return 403/429 to automated clients or rate
+# limit them; excluding them keeps the external check meaningful (ORCID, PMC,
+# ChemRxiv, etc. are still verified) without flaky failures from publisher bot
+# protection. Every exclusion is intentional and documented here.
+
+# Accept redirects and rate-limit responses as "reachable".
+accept = ["200..=206", "301", "302", "307", "308", "429"]
+max_retries = 2
+retry_wait_time = 2
+timeout = 20
+no_progress = true
+
+exclude = [
+  # DOI resolver -> redirects to publisher sites that block bots.
+  "^https://doi\\.org/",
+  # Publishers that return 403/anti-bot challenges to automated clients:
+  "^https://pubs\\.acs\\.org",
+  "^https://www\\.science\\.org",
+  "^https://www\\.nature\\.com",
+  "^https://www\\.sciencedirect\\.com",
+  "^https://onlinelibrary\\.wiley\\.com",
+  # Google properties block automated access (Scholar, Patents).
+  "^https://scholar\\.google\\.com",
+  "^https://patents\\.google\\.com",
+  # CCDC Access Structures blocks automated access and forbids programmatic use.
+  "^https://www\\.ccdc\\.cam\\.ac\\.uk",
+  # PubChem REST/compound pages rate-limit HEAD/GET from link checkers.
+  "^https://pubchem\\.ncbi\\.nlm\\.nih\\.gov",
+]
