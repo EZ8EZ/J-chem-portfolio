@@ -82,20 +82,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - name: Build
-        run: npm run build
-      - name: lychee (external links on the built site; internal gated in quality job)
+      - name: lychee (external links in the docs; site internal links gated in quality job)
         uses: lycheeverse/lychee-action@v2
         with:
-          # --scheme https: only check external https links. Root-relative
-          # internal links have no scheme and are skipped here; they are gated by
-          # scripts/check-links.mjs in the quality job.
-          args: --config lychee.toml --scheme https --no-progress './dist/**/*.html'
+          # Checks external links in the Markdown docs, where relative links
+          # resolve cleanly. The built site's internal links are gated by
+          # scripts/check-links.mjs (quality job); the site's external links are
+          # the same DOI/publisher hosts excluded below as bot-blockers.
+          args: --config lychee.toml --no-progress './README.md' './CONTRIBUTING.md' './research/VERIFICATION.md'
           fail: true
 
   html-validate:
