@@ -1,0 +1,50 @@
+{
+  "name": "j-chem-portfolio",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Research portfolio for Dr. James G. Zhang, chemist.",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "prebuild": "node scripts/render-structures.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "validate:data": "node scripts/validate-data.mjs",
+    "render:structures": "node scripts/render-structures.mjs",
+    "render:review": "node scripts/render-structures.mjs --review",
+    "sync:pubs": "node scripts/sync-pubs.mjs",
+    "sync:citations": "node scripts/fetch-citations.mjs",
+    "lint": "eslint .",
+    "format": "prettier --check .",
+    "format:write": "prettier --write .",
+    "test:e2e": "playwright test",
+    "check:links": "node scripts/check-links.mjs",
+    "test:ci": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.6",
+    "@fontsource-variable/newsreader": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/inter": "5.3.0",
+    "3dmol": "^3.0.0",
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.16.1",
+    "@playwright/test": "1.65.1",
+    "@rdkit/rdkit": "2025.3.4-1.0.0",
+    "@types/node": "22.20.7",
+    "eslint": "9.39.5",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "zod": "4.6.7"
+  }
+}
