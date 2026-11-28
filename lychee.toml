@@ -14,6 +14,10 @@ timeout = 20
 no_progress = true
 
 exclude = [
+  # Internal links (root-relative paths and in-page fragments) are gated by
+  # scripts/check-links.mjs, not lychee.
+  "^/",
+  "^#",
   # DOI resolver -> redirects to publisher sites that block bots.
   "^https://doi\\.org/",
   # Publishers that return 403/anti-bot challenges to automated clients:
@@ -22,6 +26,11 @@ exclude = [
   "^https://www\\.nature\\.com",
   "^https://www\\.sciencedirect\\.com",
   "^https://onlinelibrary\\.wiley\\.com",
+  # ChemRxiv returns 403 to automated clients.
+  "^https://chemrxiv\\.org",
+  # JHU sites and the USPTO PDF endpoint return 403 to automated clients.
+  "^https://[a-z.]*jhu\\.edu",
+  "^https://image-ppubs\\.uspto\\.gov",
   # Google properties block automated access (Scholar, Patents).
   "^https://scholar\\.google\\.com",
   "^https://patents\\.google\\.com",

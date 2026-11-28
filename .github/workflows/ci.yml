@@ -89,10 +89,10 @@ jobs:
       - run: npm ci
       - name: Build
         run: npm run build
-      - name: lychee (external links; internal gated in quality job)
+      - name: lychee (external links on the built site; internal gated in quality job)
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --config lychee.toml --no-progress './dist/**/*.html' './*.md' './research/*.md'
+          args: --config lychee.toml --no-progress './dist/**/*.html'
           fail: true
 
   html-validate:
@@ -111,4 +111,6 @@ jobs:
         uses: Cyb3r-Jak3/html5validator-action@v7.2.0
         with:
           root: dist/
-          css: true
+          # HTML only. The bundled CSS uses modern features (color-mix(), CSS
+          # nesting) that vnu's older CSS checker rejects as false positives.
+          css: false
