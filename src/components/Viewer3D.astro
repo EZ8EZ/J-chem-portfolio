@@ -1,0 +1,110 @@
+---
+// Generic lazy 3D viewer mount. Powered by public/js/viewer3d.js. The button is
+// the poster and the keyboard entry point; viewers with autoload initialize when
+// scrolled into view.
+export interface Props {
+  kind: 'pdb' | 'sdf';
+  src: string | number;
+  label: string;
+  href: string;
+  posterLabel?: string;
+  autoload?: boolean;
+}
+const { kind, src, label, href, posterLabel, autoload = false } = Astro.props;
+---
+
+<div
+  class="viewer3d"
+  data-viewer3d
+  data-kind={kind}
+  data-src={String(src)}
+  data-label={label}
+  data-href={href}
+  data-autoload={autoload ? 'true' : 'false'}
+>
+  <div class="viewer3d-canvas" data-viewer3d-canvas></div>
+  <button class="viewer3d-activate" type="button" data-viewer3d-activate aria-expanded="false">
+    <span class="viewer3d-badge">3D</span>
+    <span class="viewer3d-cta">View interactive structure</span>
+    {posterLabel && <span class="viewer3d-sub">{posterLabel}</span>}
+  </button>
+</div>
+
+<style>
+  .viewer3d {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 50% 0%, var(--accent-soft), transparent 70%), var(--surface-2);
+    border: 1px solid var(--line);
+  }
+  .viewer3d-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .viewer3d-canvas :global(canvas) {
+    display: block;
+  }
+  .viewer3d-loading,
+  .viewer3d-note {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    gap: 0.4rem;
+    text-align: center;
+    padding: 1rem;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+  .viewer3d-activate {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.45rem;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    color: var(--ink-soft);
+  }
+  .viewer3d.is-active .viewer3d-activate {
+    display: none;
+  }
+  .viewer3d-badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: #fff;
+    background: var(--accent);
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+  }
+  :root[data-theme='dark'] .viewer3d-badge {
+    color: #06201d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .viewer3d-badge {
+      color: #06201d;
+    }
+  }
+  .viewer3d-cta {
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+  .viewer3d-sub {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+</style>

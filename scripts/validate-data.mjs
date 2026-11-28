@@ -26,6 +26,7 @@ const themes = read('data/themes.json');
 const skills = read('data/skills.json');
 const awards = read('data/awards.json');
 const citations = read('data/citations.json');
+const enzymes = read('data/enzymes.json');
 
 const errors = [];
 const warnings = [];
@@ -83,6 +84,15 @@ for (const a of awards.awards) if (!a.evidence) err(`Award ${a.id} missing evide
 // Citations keys should correspond to real DOIs
 for (const doi of Object.keys(citations.counts)) {
   if (!doiSeen.has(doi)) warn(`citations.json has a count for DOI not in publications: ${doi}`);
+}
+
+// Enzymes: PDB id present, papers resolve
+assertUnique(enzymes, 'enzyme');
+for (const e of enzymes) {
+  if (!e.pdbId || !/^[0-9][A-Za-z0-9]{3}$/.test(e.pdbId))
+    err(`Enzyme ${e.id} has an invalid PDB id: ${e.pdbId}`);
+  for (const pid of e.papers)
+    if (!pubIds.has(pid)) err(`Enzyme ${e.id} references unknown publication ${pid}`);
 }
 
 // Molecules: source + SMILES + RDKit formula check + cross-refs
