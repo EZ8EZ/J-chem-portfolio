@@ -117,3 +117,20 @@ page only. No CIF is committed to this repository.
    no CV link, Vercel default URL, site stays noindex.
 6. **J6** — Display name: the site uses "James G. Zhang" (his publishing name). Confirm.
 7. **J7** — Review every structure in `research/STRUCTURES_REVIEW.md`.
+
+## Enzyme scaffold structures (3D viewers)
+
+The site shows interactive 3D structures of the wild-type enzyme scaffolds he
+engineers. These are **representative crystal structures retrieved from the RCSB
+PDB at runtime, not deposited as part of his work**, and are labeled as such on
+the site.
+
+| Enzyme                            | Used in                                                             | PDB  | Organism                    | Source                                                                    |
+| --------------------------------- | ------------------------------------------------------------------- | ---- | --------------------------- | ------------------------------------------------------------------------- |
+| Hydroxymandelate synthase (AoHMS) | trifluoromethylation work (jacs.4c14310, jacs.4c18532, mie chapter) | 2R5V | _Amycolatopsis orientalis_  | Brownlee et al., Biochemistry 2008; https://www.rcsb.org/structure/2R5V   |
+| Phenylalanine hydroxylase (CvPAH) | Cu-substituted C–N coupling (science.adt5986)                       | 1LTV | _Chromobacterium violaceum_ | Erlandsen et al., J. Mol. Biol. 2002; https://www.rcsb.org/structure/1LTV |
+
+Both are the exact enzyme/organism pairs named in his papers (AoHMS is the
+A. orientalis hydroxymandelate synthase; the Science paper uses C. violaceum
+phenylalanine hydroxylase). No claim of deposition is made. PDB coordinates are
+not redistributed; the viewer fetches them from RCSB on demand.

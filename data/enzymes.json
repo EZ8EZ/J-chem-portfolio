@@ -1,0 +1,32 @@
+[
+  {
+    "id": "aohms",
+    "name": "Hydroxymandelate synthase",
+    "abbrev": "AoHMS",
+    "organism": "Amycolatopsis orientalis",
+    "metal": "Nonheme Fe(II)",
+    "pdbId": "2R5V",
+    "resolution": "2.3 Å",
+    "role": "The nonheme iron oxygenase reprogrammed through directed evolution into a trifluoromethylase, generating and controlling CF3 radicals for enantioselective alkene difunctionalization.",
+    "papers": [
+      "zhang-2024-cf3-radicals",
+      "zhang-2025-oxytrifluoromethylation",
+      "zhang-2025-mie-chapter"
+    ],
+    "citation": "Brownlee et al., Biochemistry 2008",
+    "pdbUrl": "https://www.rcsb.org/structure/2R5V"
+  },
+  {
+    "id": "cpah",
+    "name": "Phenylalanine hydroxylase",
+    "abbrev": "CvPAH",
+    "organism": "Chromobacterium violaceum",
+    "metal": "Nonheme Fe(II), copper-substituted in this work",
+    "pdbId": "1LTV",
+    "resolution": "2.0 Å",
+    "role": "The nonheme iron hydroxylase whose metal center is substituted with copper to unlock enantioconvergent benzylic C(sp3)–N coupling under photoredox conditions.",
+    "papers": ["shen-2025-cn-coupling"],
+    "citation": "Erlandsen et al., J. Mol. Biol. 2002",
+    "pdbUrl": "https://www.rcsb.org/structure/1LTV"
+  }
+]

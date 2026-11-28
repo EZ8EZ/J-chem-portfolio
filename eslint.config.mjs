@@ -23,6 +23,7 @@ const browserGlobals = {
   HTMLCanvasElement: 'readonly',
   WebGLRenderingContext: 'readonly',
   navigator: 'readonly',
+  IntersectionObserver: 'readonly',
 };
 
 export default tseslint.config(

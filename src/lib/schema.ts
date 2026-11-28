@@ -180,3 +180,18 @@ export const citationsSchema = z.object({
   counts: z.record(z.string(), z.number().int().nonnegative()),
 });
 export type Citations = z.infer<typeof citationsSchema>;
+
+export const enzymeSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  abbrev: z.string(),
+  organism: z.string(),
+  metal: z.string(),
+  pdbId: z.string(),
+  resolution: z.string(),
+  role: z.string(),
+  papers: z.array(z.string()),
+  citation: z.string(),
+  pdbUrl: z.url(),
+});
+export type Enzyme = z.infer<typeof enzymeSchema>;

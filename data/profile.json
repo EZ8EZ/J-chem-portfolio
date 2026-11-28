@@ -4,14 +4,13 @@
   "shortName": "James Zhang",
   "role": "Chemist · biocatalysis and enzyme engineering",
   "tagline": "Reprogramming nonheme iron enzymes to catalyze reactions that have no counterpart in nature.",
-  "heroStatement": "I engineer metalloenzymes to do chemistry evolution never selected for. By substituting the metal center of nonheme iron oxygenases and remodeling their active sites through directed evolution, I build biocatalysts for enantioselective carbon–fluorine, carbon–nitrogen, and carbon–sulfur bond formation, transformations that expand the catalytic repertoire of proteins beyond their native functions.",
+  "heroStatement": "I engineer nonheme iron enzymes to catalyze reactions that have no counterpart in nature. By remodeling their active sites through directed evolution and substituting their metal centers, I have built enzymes that generate and control trifluoromethyl radicals for enantioselective alkene difunctionalization, and I contribute to a broader program extending non-natural biocatalysis to copper- and nickel-mediated carbon–nitrogen and carbon–sulfur bond formation.",
   "soWhat": "Enzymes offer selectivity that small-molecule catalysts struggle to match. Teaching them abiotic, new-to-nature reactions turns a vast natural inventory of protein scaffolds into programmable catalysts for making chiral molecules that matter to medicine and materials.",
   "currentPosition": {
     "title": "Postdoctoral Researcher",
     "lab": "Seyedsayamdost (Mo) Lab",
     "institution": "Princeton University",
-    "department": "Department of Chemistry",
-    "note": "Recent appointment; not yet listed on the public lab roster at time of writing."
+    "department": "Department of Chemistry"
   },
   "orcid": "0000-0002-6802-7061",
   "googleScholar": "https://scholar.google.com/citations?user=KSqkDLAAAAAJ&hl=en",

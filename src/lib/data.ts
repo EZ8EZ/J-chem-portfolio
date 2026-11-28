@@ -11,6 +11,7 @@ import {
   awardsSchema,
   profileSchema,
   citationsSchema,
+  enzymeSchema,
   type Publication,
   type Molecule,
 } from './schema';
@@ -22,6 +23,7 @@ import skillsRaw from '../../data/skills.json';
 import awardsRaw from '../../data/awards.json';
 import profileRaw from '../../data/profile.json';
 import citationsRaw from '../../data/citations.json';
+import enzymesRaw from '../../data/enzymes.json';
 import moleculesRaw from '../generated/molecules.json';
 
 export const publications = publicationSchema.array().parse(publicationsRaw);
@@ -32,6 +34,7 @@ export const skills = skillsSchema.parse(skillsRaw);
 export const awards = awardsSchema.parse(awardsRaw);
 export const profile = profileSchema.parse(profileRaw);
 export const citations = citationsSchema.parse(citationsRaw);
+export const enzymes = enzymeSchema.array().parse(enzymesRaw);
 
 export const publicationsById = new Map(publications.map((p) => [p.id, p]));
 export const moleculesById = new Map(molecules.map((m) => [m.id, m]));
