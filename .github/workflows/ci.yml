@@ -92,7 +92,10 @@ jobs:
       - name: lychee (external links on the built site; internal gated in quality job)
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --config lychee.toml --no-progress './dist/**/*.html'
+          # --scheme https: only check external https links. Root-relative
+          # internal links have no scheme and are skipped here; they are gated by
+          # scripts/check-links.mjs in the quality job.
+          args: --config lychee.toml --scheme https --no-progress './dist/**/*.html'
           fail: true
 
   html-validate:
