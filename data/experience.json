@@ -1,0 +1,47 @@
+{
+  "timeline": [
+    {
+      "id": "uf",
+      "institution": "University of Florida",
+      "role": "B.S. in Biochemistry",
+      "advisor": "Prof. Adam S. Veige",
+      "group": "Center for Catalysis",
+      "location": "Gainesville, FL",
+      "start": "2013",
+      "end": "2017",
+      "stage": "undergrad",
+      "reagent": "UF",
+      "condition": "Veige group · organometallic catalysis",
+      "summary": "Undergraduate research on niobium and tantalum trianionic pincer complexes for ring-opening metathesis polymerization."
+    },
+    {
+      "id": "jhu",
+      "institution": "Johns Hopkins University",
+      "role": "Ph.D. in Chemistry",
+      "advisor": "Prof. Xiongyi Huang",
+      "group": "Huang Lab",
+      "location": "Baltimore, MD",
+      "start": "2018",
+      "end": "2025",
+      "stage": "phd",
+      "reagent": "JHU",
+      "condition": "Huang Lab · biocatalysis, nonheme iron enzymes",
+      "summary": "Doctoral work engineering nonheme iron and metal-substituted enzymes for new-to-nature trifluoromethylation and radical coupling.",
+      "startNote": "ORCID lists 2018; advisor's CV lists the project cohort as 2020. Pending James's confirmation."
+    },
+    {
+      "id": "princeton",
+      "institution": "Princeton University",
+      "role": "Postdoctoral Researcher",
+      "advisor": "Prof. Mohammad R. Seyedsayamdost",
+      "group": "Seyedsayamdost (Mo) Lab",
+      "location": "Princeton, NJ",
+      "start": "2025",
+      "end": "present",
+      "stage": "postdoc",
+      "reagent": "Princeton",
+      "condition": "Mo Lab · microbial chemical biology",
+      "summary": "Postdoctoral research in the Seyedsayamdost group. Start date pending confirmation."
+    }
+  ]
+}
