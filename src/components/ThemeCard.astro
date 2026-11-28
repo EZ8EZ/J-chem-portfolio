@@ -1,0 +1,107 @@
+---
+import type { Theme } from '../lib/schema';
+import { publicationsById } from '../lib/data';
+
+export interface Props {
+  theme: Theme;
+  index: number;
+}
+const { theme, index } = Astro.props;
+const papers = theme.papers.map((id) => publicationsById.get(id)).filter(Boolean);
+---
+
+<article class="card theme-card" id={theme.id}>
+  <div class="theme-head">
+    <span class="theme-num">{String(index + 1).padStart(2, '0')}</span>
+    <h3>{theme.title}</h3>
+  </div>
+
+  <dl class="theme-dl">
+    <dt>Question</dt>
+    <dd>{theme.question}</dd>
+    <dt>Approach</dt>
+    <dd>{theme.approach}</dd>
+    <dt>Result</dt>
+    <dd>{theme.result}</dd>
+  </dl>
+
+  <div class="theme-foot">
+    <div class="theme-techs">
+      {theme.techniques.map((t) => (
+        <span class="tag">{t}</span>
+      ))}
+    </div>
+    {papers.length > 0 && (
+      <p class="theme-papers">
+        {papers.map((p, i) => (
+          <>
+            <a href={`/publications#${p!.id}`}>
+              {p!.journalShort} {p!.year}
+            </a>
+            {i < papers.length - 1 ? ' · ' : ''}
+          </>
+        ))}
+      </p>
+    )}
+  </div>
+</article>
+
+<style>
+  .theme-card {
+    padding: 1.3rem 1.3rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .theme-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+  }
+  .theme-num {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent-text);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    padding: 0.1rem 0.4rem;
+  }
+  .theme-head h3 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  .theme-dl {
+    margin: 0;
+    display: grid;
+    gap: 0.15rem;
+  }
+  .theme-dl dt {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 0.5rem;
+  }
+  .theme-dl dd {
+    margin: 0;
+    font-size: 0.93rem;
+    color: var(--ink-soft);
+  }
+  .theme-foot {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .theme-techs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .theme-papers {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+</style>

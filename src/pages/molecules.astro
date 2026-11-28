@@ -1,0 +1,229 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import MoleculeCard from '../components/MoleculeCard.astro';
+import ResearchMap from '../components/ResearchMap.astro';
+import { molecules, themes } from '../lib/data';
+
+const roles = [...new Set(molecules.map((m) => m.role))];
+const roleLabel: Record<string, string> = {
+  reagent: 'Reagents',
+  catalyst: 'Catalysts',
+  substrate: 'Substrates',
+  product: 'Products',
+  ligand: 'Ligands',
+  probe: 'Probes',
+};
+---
+
+<Base
+  title="Molecules"
+  description="A filterable index of the key compounds in James G. Zhang's work. Every 2D structure is rendered from a cited SMILES; 3D views use PubChem conformers."
+>
+  <section class="section">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Molecule index"
+        title="Compounds in the work"
+        level={1}
+        lede="Reagents, catalysts, substrates, and products that recur across the research. Every structure is drawn at build time from a cited SMILES; formula and exact mass are computed, never hand-typed. Open a 3D view to load a PubChem conformer on demand."
+      />
+
+      <form class="filters" id="mol-filters" aria-label="Filter molecules">
+        <fieldset>
+          <legend>Role</legend>
+          <div class="chips" role="group">
+            <button
+              type="button"
+              class="chip is-active"
+              data-filter="role"
+              data-value="all"
+              aria-pressed="true"
+            >
+              All
+            </button>
+            {roles.map((r) => (
+              <button
+                type="button"
+                class="chip"
+                data-filter="role"
+                data-value={r}
+                aria-pressed="false"
+              >
+                {roleLabel[r] ?? r}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Theme</legend>
+          <div class="chips" role="group">
+            <button
+              type="button"
+              class="chip is-active"
+              data-filter="theme"
+              data-value="all"
+              aria-pressed="true"
+            >
+              All
+            </button>
+            {themes.map((t) => (
+              <button
+                type="button"
+                class="chip"
+                data-filter="theme"
+                data-value={t.id}
+                aria-pressed="false"
+              >
+                {t.title.replace(/^Early roots: /, '')}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+        <label class="field search">
+          <span>Search</span>
+          <input type="search" data-filter="q" placeholder="Name…" autocomplete="off" />
+        </label>
+      </form>
+
+      <p class="result-count" id="mol-count" aria-live="polite"></p>
+
+      <div class="mol-grid" id="mol-grid">
+        {molecules.map((m) => (
+          <div id={m.id}>
+            <MoleculeCard molecule={m} with3d />
+          </div>
+        ))}
+      </div>
+      <p class="no-results" id="mol-empty" hidden>
+        No molecules match these filters.
+      </p>
+
+      <p class="notice map-note">
+        3D views load PubChem 3D conformers on demand and never auto-rotate. Where a 3D conformer or
+        WebGL is unavailable, the 2D structure remains. Crystallographic data for the 2016 pincer
+        complex is linked to its CCDC deposition rather than hosted, per CCDC terms.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Connections"
+        title="Research map"
+        lede="How the themes, papers, and molecules relate."
+      />
+      <ResearchMap />
+    </div>
+  </section>
+
+  <script is:inline src="/js/mols.js" defer></script>
+
+  <style>
+    .filters {
+      display: grid;
+      gap: 1rem;
+      padding: 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 1.2rem;
+    }
+    .filters fieldset {
+      border: none;
+      margin: 0;
+      padding: 0;
+    }
+    .filters legend {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.5rem;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .chip {
+      font-size: 0.82rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .chip.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    :root[data-theme='dark'] .chip.is-active {
+      color: #06201d;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme='light']) .chip.is-active {
+        color: #06201d;
+      }
+    }
+    .search {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      max-width: 16rem;
+    }
+    .search input {
+      font: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.6rem;
+    }
+    .result-count {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin: 0 0 0.6rem;
+    }
+    .mol-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .mol-grid > [id] {
+      display: flex;
+    }
+    .mol-grid > [id] > * {
+      width: 100%;
+    }
+    .no-results {
+      padding: 2rem 0;
+      color: var(--ink-muted);
+    }
+    .map-note {
+      margin-top: 1.4rem;
+    }
+    .mol-card.is-3d .structure {
+      visibility: hidden;
+    }
+
+    @media (max-width: 960px) {
+      .mol-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 600px) {
+      .mol-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</Base>

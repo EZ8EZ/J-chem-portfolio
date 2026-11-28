@@ -1,0 +1,139 @@
+---
+import StructureFigure from './StructureFigure.astro';
+import type { Molecule } from '../lib/schema';
+import { publicationsById } from '../lib/data';
+
+export interface Props {
+  molecule: Molecule;
+  with3d?: boolean;
+}
+const { molecule, with3d = false } = Astro.props;
+const papers = molecule.papers.map((id) => publicationsById.get(id)).filter(Boolean);
+const roleLabel: Record<string, string> = {
+  reagent: 'Reagent',
+  catalyst: 'Catalyst',
+  substrate: 'Substrate',
+  product: 'Product',
+  ligand: 'Ligand',
+  probe: 'Probe',
+};
+---
+
+<article
+  class="card mol-card"
+  data-molecule
+  data-role={molecule.role}
+  data-themes={molecule.themes.join(' ')}
+  data-name={molecule.name.toLowerCase()}
+>
+  <div class="mol-figure">
+    <StructureFigure molecule={molecule} caption={false} />
+    {with3d && (
+      <div
+        class="mol-3d"
+        data-mol3d
+        data-cid={molecule.source.cid}
+        data-name={molecule.name}
+        hidden
+      >
+        <div class="mol3d-canvas" data-mol3d-canvas tabindex="-1" />
+      </div>
+    )}
+  </div>
+
+  <div class="mol-body">
+    <div class="mol-head">
+      <h3>{molecule.name}</h3>
+      <span class="tag" data-role={molecule.role}>
+        {roleLabel[molecule.role] ?? molecule.role}
+      </span>
+    </div>
+    <p class="mol-desc">{molecule.description}</p>
+    <p class="fig-caption">
+      <b>{molecule.formula}</b> · exact mass {molecule.exactMass} ·
+      <a href={molecule.source.url} rel="noopener">
+        {molecule.source.db} CID {molecule.source.cid}
+      </a>
+    </p>
+    <div class="mol-actions">
+      {with3d && (
+        <button class="btn mol3d-btn" type="button" data-mol3d-toggle aria-pressed="false">
+          View in 3D
+        </button>
+      )}
+      {papers.map((p) => (
+        <a class="mol-paper" href={`/publications#${p!.id}`}>
+          {p!.journalShort} {p!.year}
+        </a>
+      ))}
+    </div>
+  </div>
+</article>
+
+<style>
+  .mol-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .mol-figure {
+    position: relative;
+    padding: 0.9rem 0.9rem 0;
+  }
+  .mol-3d {
+    position: absolute;
+    inset: 0.9rem 0.9rem 0;
+  }
+  .mol3d-canvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+  }
+  .mol-body {
+    padding: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+  }
+  .mol-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+  .mol-head h3 {
+    margin: 0;
+    font-size: 1.08rem;
+  }
+  .mol-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .mol-actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .mol-paper {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--ink-soft);
+  }
+  .mol-paper:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+</style>

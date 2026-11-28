@@ -1,0 +1,224 @@
+---
+import type { Publication } from '../lib/schema';
+import { citationAuthors } from '../lib/citation';
+import { citationCount, citations, moleculesForPaper } from '../lib/data';
+import Formula from './Formula.astro';
+
+export interface Props {
+  pub: Publication;
+}
+const { pub } = Astro.props;
+
+const authors = citationAuthors(pub);
+const self = pub.authors.find((a) => a.isSelf);
+let role = 'Contributing author';
+if (pub.selfPosition === 1 && self?.equalContribution) role = 'Co-first author';
+else if (pub.selfPosition === 1) role = 'First author';
+else if (self?.corresponding) role = 'Corresponding author';
+
+const count = citationCount(pub.doi);
+const mols = moleculesForPaper(pub.id);
+
+const stageLabel: Record<string, string> = {
+  'pre-college': 'Pre-college',
+  undergrad: 'Undergraduate',
+  phd: 'PhD',
+  postdoc: 'Postdoc',
+};
+
+interface LinkDef {
+  href: string;
+  label: string;
+}
+const links: LinkDef[] = [{ href: `https://doi.org/${pub.doi}`, label: 'DOI' }];
+if (pub.openAccess.url) links.push({ href: pub.openAccess.url, label: 'Open access' });
+if (pub.preprint)
+  links.push({
+    href: `https://doi.org/${pub.preprint.doi}`,
+    label: `Preprint (${pub.preprint.source})`,
+  });
+if (pub.links.publisher) links.push({ href: pub.links.publisher, label: 'Publisher' });
+if (pub.data) links.push({ href: pub.data.url, label: `Data (${pub.data.type} ${pub.data.id})` });
+---
+
+<article
+  class="pub"
+  id={pub.id}
+  data-pub
+  data-year={pub.year}
+  data-stage={pub.careerStage}
+  data-first={pub.selfPosition === 1 ? 'true' : 'false'}
+  data-themes={pub.themes.join(' ')}
+>
+  <div class="pub-aside">
+    <span class="pub-year">{pub.year}</span>
+    <span class="tag" data-stage={pub.careerStage}>
+      {stageLabel[pub.careerStage]}
+    </span>
+    <span class="pub-role">{role}</span>
+  </div>
+
+  <div class="pub-main">
+    <h3 class="pub-title">{pub.title}</h3>
+
+    <p class="pub-authors">
+      {authors.map((a, i) => (
+        <>
+          {a.isSelf ? <strong>{a.text}</strong> : <span>{a.text}</span>}
+          {a.markers && <sup class="marker">{a.markers}</sup>}
+          {i < authors.length - 1 ? '; ' : '.'}
+        </>
+      ))}
+    </p>
+
+    <p class="pub-venue">
+      <cite>{pub.journalShort}</cite> <b>{pub.year}</b>
+      {pub.volume ? (
+        <>
+          , <i>{pub.volume}</i>
+        </>
+      ) : null}
+      {pub.pages ? <>, {pub.pages}</> : null}.
+    </p>
+
+    <div class="pub-links">
+      {links.map((l) => (
+        <a class="pub-link" href={l.href} rel="noopener">
+          {l.label}
+        </a>
+      ))}
+    </div>
+
+    {count !== null && (
+      <p class="pub-cites">
+        <span class="dot" aria-hidden="true" />
+        {count} citation{count === 1 ? '' : 's'}
+        <span class="pub-cites-src"> · via OpenAlex, {citations.fetchedAt}</span>
+      </p>
+    )}
+
+    {mols.length > 0 && (
+      <p class="pub-mols">
+        Key compounds:{' '}
+        {mols.map((m, i) => (
+          <>
+            <a href={`/molecules#${m.id}`}>
+              {m.name} <Formula formula={m.formula} />
+            </a>
+            {i < mols.length - 1 ? ', ' : ''}
+          </>
+        ))}
+      </p>
+    )}
+  </div>
+</article>
+
+<style>
+  .pub {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 1.2rem;
+    padding: 1.4rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .pub:first-child {
+    border-top: none;
+  }
+  .pub-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+  .pub-year {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    color: var(--ink);
+  }
+  .pub-role {
+    font-size: 0.78rem;
+    color: var(--accent-text);
+    font-weight: 500;
+  }
+  .pub-title {
+    font-size: 1.18rem;
+    margin: 0 0 0.4rem;
+    line-height: 1.25;
+  }
+  .pub-authors {
+    margin: 0 0 0.25rem;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+  .pub-authors strong {
+    color: var(--ink);
+  }
+  .marker {
+    color: var(--marker);
+    font-weight: 600;
+    font-size: 0.7em;
+    padding-left: 1px;
+  }
+  .pub-venue {
+    margin: 0 0 0.6rem;
+    font-size: 0.95rem;
+  }
+  .pub-venue cite {
+    font-style: italic;
+    color: var(--ink);
+  }
+  .pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.5rem;
+  }
+  .pub-link {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.22rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--ink-soft);
+  }
+  .pub-link:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  .pub-cites {
+    margin: 0.2rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .pub-cites .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .pub-cites-src {
+    color: var(--ink-muted);
+  }
+  .pub-mols {
+    margin: 0.4rem 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 640px) {
+    .pub {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    .pub-aside {
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+  }
+</style>
