@@ -56,12 +56,20 @@ the publication list.
 
 `;
 
+// Escape a value for a Markdown table cell: backslashes first (so the escapes
+// we add are not themselves re-escaped), then pipes and newlines.
+const cell = (v) =>
+  String(v ?? '')
+    .replace(/\\/g, '\\\\')
+    .replace(/\|/g, '\\|')
+    .replace(/\r?\n/g, ' ');
+
 if (incoming.length === 0) {
   md += 'No new candidate works. The publication list is in sync with OpenAlex.\n';
 } else {
   md += `| DOI | Year | Type | Venue | Title |\n|-----|------|------|-------|-------|\n`;
   for (const it of incoming) {
-    md += `| ${it.doi} | ${it.year ?? ''} | ${it.type ?? ''} | ${it.venue ?? ''} | ${(it.title ?? '').replace(/\|/g, '\\|')} |\n`;
+    md += `| ${cell(it.doi)} | ${cell(it.year)} | ${cell(it.type)} | ${cell(it.venue)} | ${cell(it.title)} |\n`;
   }
   md += `\n**Action:** verify each against ORCID/affiliation/advisor lists, then add confirmed items to data/publications.json with evidence recorded in VERIFICATION.md.\n`;
 }
