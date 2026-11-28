@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import SectionHeader from '../components/SectionHeader.astro';
 import MoleculeCard from '../components/MoleculeCard.astro';
 import ResearchMap from '../components/ResearchMap.astro';
 import Viewer3D from '../components/Viewer3D.astro';
@@ -8,7 +7,6 @@ import Formula from '../components/Formula.astro';
 import { molecules, themes, moleculesById } from '../lib/data';
 
 const featured = moleculesById.get('4-hydroxyphenylpyruvate');
-
 const roles = [...new Set(molecules.map((m) => m.role))];
 const roleLabel: Record<string, string> = {
   reagent: 'Reagents',
@@ -21,131 +19,132 @@ const roleLabel: Record<string, string> = {
 ---
 
 <Base
-  title="Molecules"
+  title="Structures"
   description="A filterable index of the key compounds in James G. Zhang's work. Every 2D structure is rendered from a cited SMILES; 3D views use PubChem conformers."
 >
   <section class="section">
-    <div class="container">
-      <SectionHeader
-        eyebrow="Molecule index"
-        title="Compounds in the work"
-        level={1}
-        lede="Reagents, catalysts, substrates, and products that recur across the research. Every structure is drawn at build time from a cited SMILES; formula and exact mass are computed, never hand-typed. Open a 3D view to load a PubChem conformer on demand."
-      />
+    <div class="page">
+      <header class="head">
+        <h2>
+          <span class="n">§</span>Structures
+        </h2>
+        <p class="lede">
+          Reagents, catalysts, substrates, and products across the work. Every drawing is generated
+          at build time from a cited SMILES; formula and exact mass are computed, never transcribed.
+        </p>
+      </header>
 
       {featured && (
-        <div class="mol-featured">
-          <div class="mol-featured-viewer">
+        <figure class="featured leaf">
+          <div class="featured-fig">
             <Viewer3D
               kind="sdf"
               src={featured.source.cid}
               label={featured.name}
               href={featured.source.url}
-              posterLabel={`${featured.name} · interactive 3D conformer`}
+              posterLabel={`${featured.name} · 3D conformer`}
             />
           </div>
-          <div class="mol-featured-text">
-            <p class="eyebrow">Featured structure</p>
-            <h2>{featured.name}</h2>
+          <figcaption class="leaf-aside">
+            <p class="featured-k sc">Featured</p>
+            <p class="featured-name">{featured.name}</p>
             <p>{featured.description}</p>
-            <p class="fig-caption">
-              <b>
-                <Formula formula={featured.formula} />
-              </b>{' '}
-              · exact mass {featured.exactMass} ·
+            <p class="featured-data">
+              <Formula formula={featured.formula} />, exact mass{' '}
+              <span class="lnum">{featured.exactMass}</span>
+              <br />
               <a href={featured.source.url} rel="noopener">
                 {featured.source.db} CID {featured.source.cid}
               </a>
             </p>
-          </div>
-        </div>
+          </figcaption>
+        </figure>
       )}
 
-      <form class="filters" id="mol-filters" aria-label="Filter molecules">
+      <form class="filters" id="mol-filters" aria-label="Filter compounds">
         <fieldset>
           <legend>Role</legend>
-          <div class="chips" role="group">
+          <button
+            type="button"
+            class="chip is-active"
+            data-filter="role"
+            data-value="all"
+            aria-pressed="true"
+          >
+            All
+          </button>
+          {roles.map((r) => (
             <button
               type="button"
-              class="chip is-active"
+              class="chip"
               data-filter="role"
-              data-value="all"
-              aria-pressed="true"
+              data-value={r}
+              aria-pressed="false"
             >
-              All
+              {roleLabel[r] ?? r}
             </button>
-            {roles.map((r) => (
-              <button
-                type="button"
-                class="chip"
-                data-filter="role"
-                data-value={r}
-                aria-pressed="false"
-              >
-                {roleLabel[r] ?? r}
-              </button>
-            ))}
-          </div>
+          ))}
         </fieldset>
         <fieldset>
           <legend>Theme</legend>
-          <div class="chips" role="group">
+          <button
+            type="button"
+            class="chip is-active"
+            data-filter="theme"
+            data-value="all"
+            aria-pressed="true"
+          >
+            All
+          </button>
+          {themes.map((t) => (
             <button
               type="button"
-              class="chip is-active"
+              class="chip"
               data-filter="theme"
-              data-value="all"
-              aria-pressed="true"
+              data-value={t.id}
+              aria-pressed="false"
             >
-              All
+              {t.title}
             </button>
-            {themes.map((t) => (
-              <button
-                type="button"
-                class="chip"
-                data-filter="theme"
-                data-value={t.id}
-                aria-pressed="false"
-              >
-                {t.title.replace(/^Early roots: /, '')}
-              </button>
-            ))}
-          </div>
+          ))}
         </fieldset>
-        <label class="field search">
-          <span>Search</span>
-          <input type="search" data-filter="q" placeholder="Name…" autocomplete="off" />
-        </label>
+        <fieldset class="row">
+          <label class="field">
+            <span>Search</span>
+            <input type="search" data-filter="q" placeholder="Name…" autocomplete="off" />
+          </label>
+        </fieldset>
       </form>
 
       <p class="result-count" id="mol-count" aria-live="polite"></p>
 
       <div class="mol-grid" id="mol-grid">
         {molecules.map((m) => (
-          <div id={m.id}>
+          <div id={m.id} class="mol-cell">
             <MoleculeCard molecule={m} with3d />
           </div>
         ))}
       </div>
       <p class="no-results" id="mol-empty" hidden>
-        No molecules match these filters.
+        No compounds match these filters.
       </p>
 
-      <p class="notice map-note">
-        3D views load PubChem 3D conformers on demand and never auto-rotate. Where a 3D conformer or
-        WebGL is unavailable, the 2D structure remains. Crystallographic data for the 2016 pincer
-        complex is linked to its CCDC deposition rather than hosted, per CCDC terms.
+      <p class="note">
+        Three-dimensional views load PubChem conformers on demand and never auto-rotate; where a
+        conformer or WebGL is unavailable, the drawing remains. Crystallographic data for the 2016
+        pincer complex is linked to its CCDC deposition rather than hosted, per CCDC terms.
       </p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <SectionHeader
-        eyebrow="Connections"
-        title="Research map"
-        lede="How the themes, papers, and molecules relate."
-      />
+  <section class="section" id="map">
+    <div class="page">
+      <header class="head">
+        <h2>
+          <span class="n">§</span>Research map
+        </h2>
+        <p class="lede">How the themes, papers, and compounds relate.</p>
+      </header>
       <ResearchMap />
     </div>
   </section>
@@ -154,130 +153,121 @@ const roleLabel: Record<string, string> = {
   <script is:inline src="/js/viewer3d.js" defer></script>
 
   <style>
-    .mol-featured {
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap: 1.4rem;
-      align-items: center;
-      margin-bottom: 1.6rem;
-      padding-bottom: 1.6rem;
-      border-bottom: 1px solid var(--line);
+    .featured {
+      margin: 0 0 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--rule);
     }
-    .mol-featured-viewer {
-      aspect-ratio: 4 / 3;
+    .featured-fig {
+      aspect-ratio: 3 / 2;
     }
-    .mol-featured-text h2 {
-      margin: 0.2rem 0 0.5rem;
-      font-size: 1.4rem;
+    .featured-name {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 0.1rem 0 0.4rem;
     }
-    .mol-featured-text p {
-      color: var(--ink-soft);
+    .featured-k {
+      color: var(--accent);
+      margin: 0;
     }
-    @media (max-width: 760px) {
-      .mol-featured {
-        grid-template-columns: 1fr;
-      }
+    .featured-data {
+      font-size: 0.86rem;
+      color: var(--ink-3);
     }
+
     .filters {
       display: grid;
-      gap: 1rem;
-      padding: 1.1rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-      margin-bottom: 1.2rem;
+      gap: 0.9rem;
+      padding: 1.1rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 1.4rem;
     }
     .filters fieldset {
-      border: none;
+      border: 0;
       margin: 0;
       padding: 0;
-    }
-    .filters legend {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 0.5rem;
-    }
-    .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      align-items: baseline;
+      gap: 0.1rem 0.9rem;
+    }
+    .filters legend {
+      float: left;
+      width: 100%;
+      font-variant: all-small-caps;
+      letter-spacing: 0.04em;
+      color: var(--ink-3);
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
     }
     .chip {
-      font-size: 0.82rem;
-      padding: 0.35rem 0.7rem;
-      border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink-soft);
+      font-family: var(--serif);
+      font-size: 1rem;
+      background: transparent;
+      border: 0;
+      padding: 0.1rem 0;
       cursor: pointer;
+      color: var(--ink-3);
+    }
+    .chip:hover {
+      color: var(--accent-ink);
     }
     .chip.is-active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    :root[data-theme='dark'] .chip.is-active {
-      color: #06201d;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme='light']) .chip.is-active {
-        color: #06201d;
-      }
-    }
-    .search {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-      max-width: 16rem;
-    }
-    .search input {
-      font: inherit;
-      font-size: 0.9rem;
       color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-sm);
-      padding: 0.45rem 0.6rem;
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
+    }
+    .field {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      color: var(--ink-3);
+    }
+    .field input {
+      font: inherit;
+      color: var(--ink);
+      background: var(--paper);
+      border: 0;
+      border-bottom: 1px solid var(--rule-strong);
+      padding: 0.1rem 0.2rem;
     }
     .result-count {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--ink-muted);
-      margin: 0 0 0.6rem;
+      font-size: 0.86rem;
+      color: var(--ink-3);
+      margin: 0 0 1rem;
+      font-variant: all-small-caps;
+      letter-spacing: 0.03em;
     }
     .mol-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
+      gap: 2rem 2.2rem;
     }
-    .mol-grid > [id] {
+    .mol-cell {
       display: flex;
     }
-    .mol-grid > [id] > * {
+    .mol-cell > * {
       width: 100%;
     }
     .no-results {
       padding: 2rem 0;
-      color: var(--ink-muted);
+      color: var(--ink-3);
     }
-    .map-note {
-      margin-top: 1.4rem;
+    .note {
+      margin-top: 1.8rem;
+      font-size: 0.9rem;
+      color: var(--ink-2);
+      max-width: 52em;
     }
-    .mol-card.is-3d .structure {
-      visibility: hidden;
-    }
-
-    @media (max-width: 960px) {
+    @media (max-width: 900px) {
       .mol-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
-    @media (max-width: 600px) {
+    @media (max-width: 560px) {
       .mol-grid {
         grid-template-columns: 1fr;
       }

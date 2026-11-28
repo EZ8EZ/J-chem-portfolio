@@ -1,8 +1,4 @@
 ---
-// A legible map linking each research theme to its papers, molecules, and
-// techniques. Three-column relational layout on desktop; stacks into a readable
-// list below 768px. No canvas/graph library, so it stays accessible and
-// zero-JS.
 import { themes, publicationsById, molecules } from '../lib/data';
 
 const rows = themes.map((t) => ({
@@ -12,133 +8,107 @@ const rows = themes.map((t) => ({
 }));
 ---
 
-<div
-  class="map"
-  role="table"
-  aria-label="Research map: themes linked to papers, molecules, and techniques"
->
-  <div class="map-head" role="row">
-    <span role="columnheader">Theme</span>
-    <span role="columnheader">Papers</span>
-    <span role="columnheader">Molecules</span>
-  </div>
-  {rows.map((r) => (
-    <div class="map-row" role="row" data-stage={r.theme.id}>
-      <div class="map-theme" role="cell">
-        <a href={`/#${r.theme.id}`} class="map-theme-title">
-          {r.theme.title}
-        </a>
-        <div class="map-techs">
-          {r.theme.techniques.map((t) => (
-            <span class="tag">{t}</span>
-          ))}
-        </div>
-      </div>
-      <div class="map-papers" role="cell">
-        {r.papers.map((p) => (
-          <a href={`/publications#${p!.id}`}>
-            {p!.journalShort} {p!.year}
-          </a>
-        ))}
-      </div>
-      <div class="map-mols" role="cell">
-        {r.molecules.length ? (
-          r.molecules.map((m) => (
-            <a href={`#${m.id}`} class="map-mol">
-              {m.name}
+<table class="map">
+  <thead>
+    <tr>
+      <th scope="col">Theme</th>
+      <th scope="col">Papers</th>
+      <th scope="col">Compounds</th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map((r) => (
+      <tr>
+        <th scope="row">
+          <a href={`/#research`}>{r.theme.title}</a>
+          <span class="map-tech">{r.theme.techniques.join(' · ')}</span>
+        </th>
+        <td>
+          {r.papers.map((p) => (
+            <a href={`/publications#${p!.id}`}>
+              {p!.journalShort} {p!.year}
             </a>
-          ))
-        ) : (
-          <span class="map-empty">None</span>
-        )}
-      </div>
-    </div>
-  ))}
-</div>
+          ))}
+        </td>
+        <td>
+          {r.molecules.length ? (
+            r.molecules.map((m) => <a href={`#${m.id}`}>{m.name}</a>)
+          ) : (
+            <span class="map-none">&ndash;</span>
+          )}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
 
 <style>
   .map {
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-    background: var(--surface);
+    width: 100%;
+    border-collapse: collapse;
   }
-  .map-head,
-  .map-row {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr 1fr;
-    gap: 1rem;
+  .map th,
+  .map td {
+    text-align: left;
+    vertical-align: baseline;
+    padding: 0.9rem 1.2rem 0.9rem 0;
+    border-top: 1px solid var(--rule);
   }
-  .map-head {
-    padding: 0.7rem 1rem;
-    background: var(--surface-2);
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
+  .map thead th {
+    border-top: none;
+    border-bottom: 1px solid var(--ink);
+    font-variant: all-small-caps;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    font-weight: 600;
+    font-size: 0.95rem;
   }
-  .map-row {
-    padding: 1rem;
-    border-top: 1px solid var(--line);
-    align-items: start;
+  .map tbody th {
+    font-weight: 600;
+    width: 36%;
   }
-  .map-theme-title {
-    font-family: var(--font-serif);
-    font-size: 1.02rem;
-    text-decoration: none;
-    color: var(--ink);
+  .map tbody th a {
+    font-weight: 600;
   }
-  .map-theme-title:hover {
-    color: var(--accent-text);
+  .map-tech {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: var(--ink-3);
+    margin-top: 0.2rem;
   }
-  .map-techs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem;
-    margin-top: 0.5rem;
+  .map td a {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
   }
-  .map-papers,
-  .map-mols {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
+  .map-none {
+    color: var(--ink-3);
   }
-  .map-mol {
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-  }
-  .map-empty {
-    color: var(--ink-muted);
-  }
-
-  @media (max-width: 767px) {
-    .map-head {
+  @media (max-width: 680px) {
+    .map,
+    .map thead,
+    .map tbody,
+    .map tr,
+    .map th,
+    .map td {
+      display: block;
+    }
+    .map thead {
       display: none;
     }
-    .map-row {
-      grid-template-columns: 1fr;
-      gap: 0.6rem;
+    .map tbody th {
+      width: auto;
+      border-top: 1px solid var(--ink);
+      padding-bottom: 0.3rem;
     }
-    .map-papers::before {
-      content: 'Papers';
-      display: block;
-      font-size: 0.64rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 0.2rem;
+    .map td {
+      border-top: none;
+      padding: 0 0 0.3rem;
     }
-    .map-mols::before {
-      content: 'Molecules';
-      display: block;
-      font-size: 0.64rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 0.2rem;
+    .map td a {
+      display: inline;
+      margin-right: 0.8rem;
     }
   }
 </style>

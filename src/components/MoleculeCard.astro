@@ -1,5 +1,6 @@
 ---
 import StructureFigure from './StructureFigure.astro';
+import Formula from './Formula.astro';
 import type { Molecule } from '../lib/schema';
 import { publicationsById } from '../lib/data';
 
@@ -20,13 +21,13 @@ const roleLabel: Record<string, string> = {
 ---
 
 <article
-  class="card mol-card"
+  class="molecule"
   data-molecule
   data-role={molecule.role}
   data-themes={molecule.themes.join(' ')}
   data-name={molecule.name.toLowerCase()}
 >
-  <div class="mol-figure">
+  <div class="mol-fig">
     <StructureFigure molecule={molecule} caption={false} />
     {with3d && (
       <div
@@ -42,98 +43,107 @@ const roleLabel: Record<string, string> = {
   </div>
 
   <div class="mol-body">
-    <div class="mol-head">
-      <h3>{molecule.name}</h3>
-      <span class="tag" data-role={molecule.role}>
-        {roleLabel[molecule.role] ?? molecule.role}
-      </span>
-    </div>
+    <h3>
+      {molecule.name} <span class="mol-role sc">{roleLabel[molecule.role] ?? molecule.role}</span>
+    </h3>
     <p class="mol-desc">{molecule.description}</p>
-    <p class="fig-caption">
-      <b>{molecule.formula}</b> · exact mass {molecule.exactMass} ·
+    <p class="mol-data">
+      <Formula formula={molecule.formula} />, exact mass{' '}
+      <span class="lnum">{molecule.exactMass}</span> ·
       <a href={molecule.source.url} rel="noopener">
         {molecule.source.db} CID {molecule.source.cid}
       </a>
     </p>
-    <div class="mol-actions">
+    <p class="mol-links">
       {with3d && (
-        <button class="btn mol3d-btn" type="button" data-mol3d-toggle aria-pressed="false">
+        <button class="mol-link mol3d-btn" type="button" data-mol3d-toggle aria-pressed="false">
           View in 3D
         </button>
       )}
       {papers.map((p) => (
-        <a class="mol-paper" href={`/publications#${p!.id}`}>
+        <a class="mol-link" href={`/publications#${p!.id}`}>
           {p!.journalShort} {p!.year}
         </a>
       ))}
-    </div>
+    </p>
   </div>
-</article>
 
-<style>
-  .mol-card {
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  .mol-figure {
-    position: relative;
-    padding: 0.9rem 0.9rem 0;
-  }
-  .mol-3d {
-    position: absolute;
-    inset: 0.9rem 0.9rem 0;
-  }
-  .mol3d-canvas {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    min-height: 220px;
-    border-radius: 7px;
-    overflow: hidden;
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-  }
-  .mol-body {
-    padding: 0.9rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    flex: 1;
-  }
-  .mol-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.6rem;
-  }
-  .mol-head h3 {
-    margin: 0;
-    font-size: 1.08rem;
-  }
-  .mol-desc {
-    margin: 0;
-    font-size: 0.9rem;
-    color: var(--ink-soft);
-  }
-  .mol-actions {
-    margin-top: auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .mol-paper {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    padding: 0.2rem 0.5rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    text-decoration: none;
-    color: var(--ink-soft);
-  }
-  .mol-paper:hover {
-    border-color: var(--accent);
-    color: var(--ink);
-  }
-</style>
+  <style>
+    .molecule {
+      display: flex;
+      flex-direction: column;
+    }
+    .mol-fig {
+      position: relative;
+    }
+    .mol-3d {
+      position: absolute;
+      inset: 0;
+    }
+    .mol3d-canvas {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      background: #0e0d0a;
+      border: 1px solid var(--rule-strong);
+    }
+    .molecule.is-3d .struct {
+      visibility: hidden;
+    }
+    .mol-body {
+      padding-top: 0.7rem;
+    }
+    .mol-body h3 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin: 0 0 0.25rem;
+    }
+    .mol-role {
+      color: var(--ink-3);
+      font-weight: 400;
+      font-size: 0.9rem;
+      margin-left: 0.2rem;
+    }
+    .mol-desc {
+      margin: 0 0 0.4rem;
+      font-size: 0.98rem;
+      color: var(--ink-2);
+    }
+    .mol-data {
+      margin: 0 0 0.4rem;
+      font-size: 0.86rem;
+      color: var(--ink-3);
+    }
+    .mol-data a {
+      font-variant: all-small-caps;
+    }
+    .mol-links {
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.1rem 1rem;
+      font-size: 0.9rem;
+    }
+    .mol-link {
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 2.5px;
+    }
+    .mol-link:hover {
+      color: var(--accent-ink);
+    }
+    .mol3d-note {
+      font-size: 0.82rem;
+      color: var(--ink-3);
+      margin: 0.3rem 0 0;
+    }
+  </style>
+</article>

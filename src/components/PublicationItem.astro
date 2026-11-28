@@ -2,7 +2,6 @@
 import type { Publication } from '../lib/schema';
 import { citationAuthors } from '../lib/citation';
 import { citationCount, citations, moleculesForPaper } from '../lib/data';
-import Formula from './Formula.astro';
 
 export interface Props {
   pub: Publication;
@@ -11,38 +10,35 @@ const { pub } = Astro.props;
 
 const authors = citationAuthors(pub);
 const self = pub.authors.find((a) => a.isSelf);
-let role = 'Contributing author';
-if (pub.selfPosition === 1 && self?.equalContribution) role = 'Co-first author';
-else if (pub.selfPosition === 1) role = 'First author';
-else if (self?.corresponding) role = 'Corresponding author';
+let role = `author ${pub.selfPosition} of ${pub.authorCount}`;
+if (pub.selfPosition === 1 && self?.equalContribution) role = 'co-first author';
+else if (pub.selfPosition === 1) role = 'first author';
+else if (self?.corresponding) role = 'corresponding author';
 
 const count = citationCount(pub.doi);
 const mols = moleculesForPaper(pub.id);
 
 const stageLabel: Record<string, string> = {
-  'pre-college': 'Pre-college',
-  undergrad: 'Undergraduate',
-  phd: 'PhD',
-  postdoc: 'Postdoc',
+  'pre-college': 'pre-college',
+  undergrad: 'undergraduate',
+  phd: 'doctoral',
+  postdoc: 'postdoctoral',
 };
 
-interface LinkDef {
-  href: string;
-  label: string;
-}
-const links: LinkDef[] = [{ href: `https://doi.org/${pub.doi}`, label: 'DOI' }];
-if (pub.openAccess.url) links.push({ href: pub.openAccess.url, label: 'Open access' });
+const links: { href: string; label: string }[] = [
+  { href: `https://doi.org/${pub.doi}`, label: `doi:${pub.doi}` },
+];
+if (pub.openAccess.url) links.push({ href: pub.openAccess.url, label: 'open access' });
 if (pub.preprint)
   links.push({
     href: `https://doi.org/${pub.preprint.doi}`,
-    label: `Preprint (${pub.preprint.source})`,
+    label: `preprint, ${pub.preprint.source}`,
   });
-if (pub.links.publisher) links.push({ href: pub.links.publisher, label: 'Publisher' });
-if (pub.data) links.push({ href: pub.data.url, label: `Data (${pub.data.type} ${pub.data.id})` });
+if (pub.data) links.push({ href: pub.data.url, label: `data, ${pub.data.type} ${pub.data.id}` });
 ---
 
-<article
-  class="pub"
+<li
+  class="ref-item"
   id={pub.id}
   data-pub
   data-year={pub.year}
@@ -50,175 +46,89 @@ if (pub.data) links.push({ href: pub.data.url, label: `Data (${pub.data.type} ${
   data-first={pub.selfPosition === 1 ? 'true' : 'false'}
   data-themes={pub.themes.join(' ')}
 >
-  <div class="pub-aside">
-    <span class="pub-year">{pub.year}</span>
-    <span class="tag" data-stage={pub.careerStage}>
-      {stageLabel[pub.careerStage]}
-    </span>
-    <span class="pub-role">{role}</span>
-  </div>
-
-  <div class="pub-main">
-    <h3 class="pub-title">{pub.title}</h3>
-
-    <p class="pub-authors">
-      {authors.map((a, i) => (
-        <>
-          {a.isSelf ? <strong>{a.text}</strong> : <span>{a.text}</span>}
-          {a.markers && <sup class="marker">{a.markers}</sup>}
-          {i < authors.length - 1 ? '; ' : '.'}
-        </>
-      ))}
-    </p>
-
-    <p class="pub-venue">
-      <cite>{pub.journalShort}</cite> <b>{pub.year}</b>
-      {pub.volume ? (
-        <>
-          , <i>{pub.volume}</i>
-        </>
-      ) : null}
-      {pub.pages ? <>, {pub.pages}</> : null}.
-    </p>
-
-    <div class="pub-links">
-      {links.map((l) => (
-        <a class="pub-link" href={l.href} rel="noopener">
+  <p class="cite">
+    {authors.map((a, i) => (
+      <>
+        {a.isSelf ? <b>{a.text}</b> : <span>{a.text}</span>}
+        {a.markers && <span class="marker">{a.markers}</span>}
+        {i < authors.length - 1 ? '; ' : '. '}
+      </>
+    ))}
+    {pub.title}. <i>{pub.journalShort}</i> <b class="lnum">{pub.year}</b>
+    {pub.volume ? (
+      <>
+        , <i class="lnum">{pub.volume}</i>
+      </>
+    ) : null}
+    {pub.pages ? <span class="lnum">, {pub.pages}</span> : null}.
+  </p>
+  <p class="meta">
+    <span class="role">{role}</span>
+    <span class="sep">·</span>
+    <span class="stage">{stageLabel[pub.careerStage]}</span>
+    {count !== null && (
+      <>
+        <span class="sep">·</span>
+        <span class="cites lnum">
+          {count} citation{count === 1 ? '' : 's'}
+        </span>
+      </>
+    )}
+    {links.map((l) => (
+      <>
+        <span class="sep">·</span>
+        <a href={l.href} rel="noopener">
           {l.label}
         </a>
+      </>
+    ))}
+  </p>
+  {mols.length > 0 && (
+    <p class="pub-mols">
+      Key compounds:{' '}
+      {mols.map((m, i) => (
+        <>
+          <a href={`/molecules#${m.id}`}>{m.name}</a>
+          {i < mols.length - 1 ? ', ' : ''}
+        </>
       ))}
-    </div>
+      .
+    </p>
+  )}
 
-    {count !== null && (
-      <p class="pub-cites">
-        <span class="dot" aria-hidden="true" />
-        {count} citation{count === 1 ? '' : 's'}
-        <span class="pub-cites-src"> · via OpenAlex, {citations.fetchedAt}</span>
-      </p>
-    )}
-
-    {mols.length > 0 && (
-      <p class="pub-mols">
-        Key compounds:{' '}
-        {mols.map((m, i) => (
-          <>
-            <a href={`/molecules#${m.id}`}>
-              {m.name} <Formula formula={m.formula} />
-            </a>
-            {i < mols.length - 1 ? ', ' : ''}
-          </>
-        ))}
-      </p>
-    )}
-  </div>
-</article>
-
-<style>
-  .pub {
-    display: grid;
-    grid-template-columns: 9.5rem 1fr;
-    gap: 1.2rem;
-    padding: 1.4rem 0;
-    border-top: 1px solid var(--line);
-  }
-  .pub:first-child {
-    border-top: none;
-  }
-  .pub-aside {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.4rem;
-  }
-  .pub-year {
-    font-family: var(--font-mono);
-    font-size: 1.1rem;
-    color: var(--ink);
-  }
-  .pub-role {
-    font-size: 0.78rem;
-    color: var(--accent-text);
-    font-weight: 500;
-  }
-  .pub-title {
-    font-size: 1.18rem;
-    margin: 0 0 0.4rem;
-    line-height: 1.25;
-  }
-  .pub-authors {
-    margin: 0 0 0.25rem;
-    font-size: 0.92rem;
-    color: var(--ink-soft);
-  }
-  .pub-authors strong {
-    color: var(--ink);
-  }
-  .marker {
-    color: var(--marker);
-    font-weight: 600;
-    font-size: 0.7em;
-    padding-left: 1px;
-  }
-  .pub-venue {
-    margin: 0 0 0.6rem;
-    font-size: 0.95rem;
-  }
-  .pub-venue cite {
-    font-style: italic;
-    color: var(--ink);
-  }
-  .pub-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: 0.5rem;
-  }
-  .pub-link {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    padding: 0.22rem 0.55rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    text-decoration: none;
-    color: var(--ink-soft);
-  }
-  .pub-link:hover {
-    border-color: var(--accent);
-    color: var(--ink);
-  }
-  .pub-cites {
-    margin: 0.2rem 0;
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    color: var(--ink-muted);
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    flex-wrap: wrap;
-  }
-  .pub-cites .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-  .pub-cites-src {
-    color: var(--ink-muted);
-  }
-  .pub-mols {
-    margin: 0.4rem 0 0;
-    font-size: 0.85rem;
-    color: var(--ink-soft);
-  }
-  @media (max-width: 640px) {
-    .pub {
-      grid-template-columns: 1fr;
-      gap: 0.5rem;
+  <style>
+    .ref-item .cite {
+      margin: 0 0 0.3rem;
+      line-height: 1.5;
     }
-    .pub-aside {
-      flex-direction: row;
-      align-items: center;
-      flex-wrap: wrap;
+    .ref-item .meta {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-2);
+      line-height: 1.7;
     }
-  }
-</style>
+    .ref-item .meta .role {
+      font-style: italic;
+      color: var(--ink-3);
+    }
+    .ref-item .meta .sep {
+      color: var(--rule-strong);
+      margin: 0 0.5rem;
+    }
+    .ref-item .meta a {
+      font-variant: all-small-caps;
+      letter-spacing: 0.02em;
+    }
+    .ref-item .pub-mols {
+      margin: 0.3rem 0 0;
+      font-size: 0.9rem;
+      color: var(--ink-2);
+    }
+    .ref-item .cites {
+      color: var(--accent-ink);
+    }
+    .ref-citations-note {
+      display: none;
+    }
+  </style>
+</li>
