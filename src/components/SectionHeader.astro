@@ -1,0 +1,26 @@
+---
+export interface Props {
+  eyebrow: string;
+  title: string;
+  lede?: string;
+  id?: string;
+  /** Heading level for the title. Use 1 for a page's primary heading. */
+  level?: 1 | 2;
+}
+const { eyebrow, title, lede, id, level = 2 } = Astro.props;
+const Tag = level === 1 ? 'h1' : 'h2';
+---
+
+<header class="section-head" id={id}>
+  <p class="eyebrow">{eyebrow}</p>
+  <Tag class="sh-title">{title}</Tag>
+  {lede && <p class="lede">{lede}</p>}
+</header>
+
+<style>
+  /* Keep the title's visual size consistent whether it is an h1 or h2. */
+  .section-head :is(h1, h2).sh-title {
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.15rem);
+    margin: 0 0 0.4em;
+  }
+</style>

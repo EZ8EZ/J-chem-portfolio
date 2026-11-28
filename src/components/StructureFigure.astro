@@ -1,0 +1,42 @@
+---
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import type { Molecule } from '../lib/schema';
+
+export interface Props {
+  molecule: Molecule;
+  caption?: boolean;
+}
+const { molecule, caption = true } = Astro.props;
+
+// Read the pre-rendered SVG from the source tree. Uses the project root (cwd)
+// rather than import.meta.url, which would point into dist/ once this component
+// is bundled for the build.
+function svg(rel: string): string {
+  return readFileSync(resolve(process.cwd(), 'src/generated', rel), 'utf8');
+}
+const light = svg(molecule.svg.light);
+const dark = svg(molecule.svg.dark);
+---
+
+<figure class="structure-fig">
+  <div class="structure" role="img" aria-label={molecule.altText}>
+    <div class="light-only" aria-hidden="true" set:html={light} />
+    <div class="dark-only" aria-hidden="true" set:html={dark} />
+  </div>
+  {caption && (
+    <figcaption class="fig-caption">
+      <b>{molecule.name}.</b> {molecule.formula} · exact mass {molecule.exactMass}. Structure from{' '}
+      <a href={molecule.source.url} rel="noopener">
+        {molecule.source.db} CID {molecule.source.cid}
+      </a>
+      .
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .structure-fig {
+    margin: 0;
+  }
+</style>

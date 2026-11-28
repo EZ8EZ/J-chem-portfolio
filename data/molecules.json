@@ -1,0 +1,150 @@
+[
+  {
+    "id": "togni-ii",
+    "name": "Togni reagent II",
+    "iupac": "1-(trifluoromethyl)-1\u03bb3,2-benziodoxol-3-one",
+    "smiles": "C1=CC=C2C(=C1)C(=O)OI2C(F)(F)F",
+    "formula": "C8H4F3IO2",
+    "source": {
+      "db": "PubChem",
+      "cid": 24850981,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24850981"
+    },
+    "role": "reagent",
+    "description": "Hypervalent iodine(III) source of trifluoromethyl radicals used to furnish the CF3 group.",
+    "papers": ["zhang-2024-cf3-radicals", "zhang-2025-mie-chapter"],
+    "themes": ["trifluoromethylation"]
+  },
+  {
+    "id": "togni-i",
+    "name": "Togni reagent I",
+    "iupac": "3,3-dimethyl-1-(trifluoromethyl)-1\u03bb3,2-benziodoxole",
+    "smiles": "CC1(C2=CC=CC=C2I(O1)C(F)(F)F)C",
+    "formula": "C10H10F3IO",
+    "source": {
+      "db": "PubChem",
+      "cid": 16043572,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/16043572"
+    },
+    "role": "reagent",
+    "description": "Alcohol-based hypervalent iodine CF3 radical reagent, a companion to Togni II.",
+    "papers": ["zhang-2025-mie-chapter"],
+    "themes": ["trifluoromethylation"]
+  },
+  {
+    "id": "nhpi",
+    "name": "N-Hydroxyphthalimide",
+    "iupac": "2-hydroxyisoindole-1,3-dione",
+    "smiles": "C1=CC=C2C(=C1)C(=O)N(C2=O)O",
+    "formula": "C8H5NO3",
+    "source": {
+      "db": "PubChem",
+      "cid": 10665,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10665"
+    },
+    "role": "reagent",
+    "description": "Backbone of the redox-active N-hydroxyphthalimide esters that release carbon radicals for C\u2013N coupling.",
+    "papers": ["shen-2025-cn-coupling"],
+    "themes": ["cn-coupling"]
+  },
+  {
+    "id": "rhodamine-b",
+    "name": "Rhodamine B",
+    "iupac": "[9-(2-carboxyphenyl)-6-(diethylamino)xanthen-3-ylidene]-diethylazanium chloride",
+    "smiles": "CCN(CC)C1=CC2=C(C=C1)C(=C3C=CC(=[N+](CC)CC)C=C3O2)C4=CC=CC=C4C(=O)O.[Cl-]",
+    "formula": "C28H31ClN2O3",
+    "source": {
+      "db": "PubChem",
+      "cid": 6694,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6694"
+    },
+    "role": "catalyst",
+    "description": "Organic photoredox catalyst that drives the photobiocatalytic C\u2013N coupling cycle.",
+    "papers": ["shen-2025-cn-coupling"],
+    "themes": ["cn-coupling"]
+  },
+  {
+    "id": "styrene",
+    "name": "Styrene",
+    "iupac": "styrene",
+    "smiles": "C=CC1=CC=CC=C1",
+    "formula": "C8H8",
+    "source": {
+      "db": "PubChem",
+      "cid": 7501,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7501"
+    },
+    "role": "substrate",
+    "description": "Prototypical alkene substrate for enantioselective radical difunctionalization.",
+    "papers": ["zhang-2024-cf3-radicals", "zhang-2025-oxytrifluoromethylation"],
+    "themes": ["trifluoromethylation"]
+  },
+  {
+    "id": "l-phenylalanine",
+    "name": "L-Phenylalanine",
+    "iupac": "(2S)-2-amino-3-phenylpropanoic acid",
+    "smiles": "C1=CC=C(C=C1)C[C@@H](C(=O)O)N",
+    "formula": "C9H11NO2",
+    "source": {
+      "db": "PubChem",
+      "cid": 6140,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6140"
+    },
+    "role": "substrate",
+    "description": "Native substrate of the phenylalanine hydroxylase scaffold repurposed as a copper-substituted biocatalyst.",
+    "papers": ["shen-2025-cn-coupling"],
+    "themes": ["cn-coupling", "metal-substitution"]
+  },
+  {
+    "id": "4-hydroxyphenylpyruvate",
+    "name": "4-Hydroxyphenylpyruvic acid",
+    "iupac": "3-(4-hydroxyphenyl)-2-oxopropanoic acid",
+    "smiles": "C1=CC(=CC=C1CC(=O)C(=O)O)O",
+    "formula": "C9H8O4",
+    "source": {
+      "db": "PubChem",
+      "cid": 979,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/979"
+    },
+    "role": "substrate",
+    "description": "Native substrate of hydroxymandelate synthase (AoHMS), the nonheme iron scaffold engineered for abiotic reactions.",
+    "papers": [
+      "zhang-2024-cf3-radicals",
+      "zhang-2025-oxytrifluoromethylation",
+      "zhang-2025-mie-chapter"
+    ],
+    "themes": ["trifluoromethylation", "metal-substitution"]
+  },
+  {
+    "id": "4-hydroxymandelate",
+    "name": "(S)-4-Hydroxymandelic acid",
+    "iupac": "2-hydroxy-2-(4-hydroxyphenyl)acetic acid",
+    "smiles": "C1=CC(=CC=C1C(C(=O)O)O)O",
+    "formula": "C8H8O4",
+    "source": {
+      "db": "PubChem",
+      "cid": 328,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/328"
+    },
+    "role": "product",
+    "description": "Native product of hydroxymandelate synthase; its chemistry anchors the enzyme's reengineered radical reactivity.",
+    "papers": ["zhang-2024-cf3-radicals", "zhang-2025-mie-chapter"],
+    "themes": ["trifluoromethylation"]
+  },
+  {
+    "id": "norbornene",
+    "name": "Norbornene",
+    "iupac": "bicyclo[2.2.1]hept-2-ene",
+    "smiles": "C1C[C@H]2C[C@@H]1C=C2",
+    "formula": "C7H10",
+    "source": {
+      "db": "PubChem",
+      "cid": 638051,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/638051"
+    },
+    "role": "substrate",
+    "description": "Strained monomer polymerized by niobium and tantalum trianionic pincer precatalysts during his undergraduate work.",
+    "papers": ["venkatramani-2016-pincer-romp"],
+    "themes": ["organometallic-catalysis"]
+  }
+]

@@ -1,0 +1,440 @@
+[
+  {
+    "id": "zhang-2024-cf3-radicals",
+    "title": "Biocatalytic Generation of Trifluoromethyl Radicals by Nonheme Iron Enzymes for Enantioselective Alkene Difunctionalization",
+    "authors": [
+      {
+        "given": "James G.",
+        "family": "Zhang",
+        "isSelf": true,
+        "equalContribution": true
+      },
+      {
+        "given": "Anthony J.",
+        "family": "Huls",
+        "equalContribution": true
+      },
+      {
+        "given": "Philip M.",
+        "family": "Palacios"
+      },
+      {
+        "given": "Yisong",
+        "family": "Guo",
+        "corresponding": true
+      },
+      {
+        "given": "Xiongyi",
+        "family": "Huang",
+        "corresponding": true
+      }
+    ],
+    "selfPosition": 1,
+    "authorCount": 5,
+    "journal": "Journal of the American Chemical Society",
+    "journalShort": "J. Am. Chem. Soc.",
+    "year": 2024,
+    "volume": "146",
+    "issue": "50",
+    "pages": "34878\u201334886",
+    "doi": "10.1021/jacs.4c14310",
+    "careerStage": "phd",
+    "themes": ["trifluoromethylation", "metal-substitution"],
+    "openAccess": {
+      "status": "green",
+      "url": "https://chemrxiv.org/doi/pdf/10.26434/chemrxiv-2024-17g6k-v3"
+    },
+    "preprint": {
+      "source": "ChemRxiv",
+      "doi": "10.26434/chemrxiv-2024-17g6k",
+      "license": "CC-BY-NC-ND 4.0"
+    },
+    "pmcid": "PMC12202083",
+    "links": {
+      "publisher": "https://pubs.acs.org/doi/10.1021/jacs.4c14310",
+      "pmc": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12202083/"
+    }
+  },
+  {
+    "id": "zhang-2025-oxytrifluoromethylation",
+    "title": "Directed Evolution of Copper-Substituted Nonheme Enzymes for Enantioselective Alkene Oxytrifluoromethylation",
+    "authors": [
+      {
+        "given": "James G.",
+        "family": "Zhang",
+        "isSelf": true
+      },
+      {
+        "given": "Xiongyi",
+        "family": "Huang",
+        "corresponding": true
+      }
+    ],
+    "selfPosition": 1,
+    "authorCount": 2,
+    "journal": "Journal of the American Chemical Society",
+    "journalShort": "J. Am. Chem. Soc.",
+    "year": 2025,
+    "volume": "147",
+    "issue": "33",
+    "pages": "29624\u201329630",
+    "doi": "10.1021/jacs.4c18532",
+    "careerStage": "phd",
+    "themes": ["trifluoromethylation", "metal-substitution"],
+    "openAccess": {
+      "status": "green",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13186635/"
+    },
+    "preprint": null,
+    "pmcid": "PMC13186635",
+    "links": {
+      "publisher": "https://pubs.acs.org/doi/10.1021/jacs.4c18532",
+      "pubmed": "https://pubmed.ncbi.nlm.nih.gov/40762475",
+      "pmc": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13186635/"
+    }
+  },
+  {
+    "id": "shen-2025-cn-coupling",
+    "title": "Enantioconvergent benzylic C(sp3)\u2013N coupling with a copper-substituted nonheme enzyme",
+    "authors": [
+      {
+        "given": "Xuzhong",
+        "family": "Shen"
+      },
+      {
+        "given": "Xiahe",
+        "family": "Chen"
+      },
+      {
+        "given": "Yihang",
+        "family": "Xiao"
+      },
+      {
+        "given": "Jesse B.",
+        "family": "Brown"
+      },
+      {
+        "given": "James G.",
+        "family": "Zhang",
+        "isSelf": true
+      },
+      {
+        "given": "Xinyuan",
+        "family": "Ji"
+      },
+      {
+        "given": "Jinyan",
+        "family": "Rui"
+      },
+      {
+        "given": "Marc",
+        "family": "Garcia-Borr\u00e0s"
+      },
+      {
+        "given": "Yi",
+        "family": "Rao"
+      },
+      {
+        "given": "Yunfang",
+        "family": "Yang"
+      },
+      {
+        "given": "Xiongyi",
+        "family": "Huang",
+        "corresponding": true
+      }
+    ],
+    "selfPosition": 5,
+    "authorCount": 11,
+    "journal": "Science",
+    "journalShort": "Science",
+    "year": 2025,
+    "volume": "389",
+    "issue": "6761",
+    "pages": "741\u2013746",
+    "doi": "10.1126/science.adt5986",
+    "careerStage": "phd",
+    "themes": ["cn-coupling", "metal-substitution"],
+    "openAccess": {
+      "status": "green",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13186631/"
+    },
+    "preprint": null,
+    "pmcid": "PMC13186631",
+    "links": {
+      "publisher": "https://www.science.org/doi/10.1126/science.adt5986",
+      "pmc": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13186631/"
+    }
+  },
+  {
+    "id": "wang-2026-cs-coupling",
+    "title": "Engineering non-haem enzymes for nickel-catalysed C(sp2)\u2013S coupling via ligand-to-metal charge transfer photocatalysis",
+    "authors": [
+      {
+        "given": "Xiuze",
+        "family": "Wang"
+      },
+      {
+        "given": "Xianhai",
+        "family": "Tian"
+      },
+      {
+        "given": "Xiahe",
+        "family": "Chen"
+      },
+      {
+        "given": "Guoxiong",
+        "family": "Xu"
+      },
+      {
+        "given": "Jared C.",
+        "family": "Paris"
+      },
+      {
+        "given": "Yuqi",
+        "family": "Song"
+      },
+      {
+        "given": "Yuxuan",
+        "family": "Su"
+      },
+      {
+        "given": "James G.",
+        "family": "Zhang",
+        "isSelf": true
+      },
+      {
+        "given": "Xin",
+        "family": "Hong"
+      },
+      {
+        "given": "Marc",
+        "family": "Garcia-Borr\u00e0s"
+      },
+      {
+        "given": "Arthur E.",
+        "family": "Bragg"
+      },
+      {
+        "given": "Yisong",
+        "family": "Guo"
+      },
+      {
+        "given": "Yunfang",
+        "family": "Yang"
+      },
+      {
+        "given": "Xiongyi",
+        "family": "Huang",
+        "corresponding": true
+      }
+    ],
+    "selfPosition": 8,
+    "authorCount": 14,
+    "journal": "Nature Synthesis",
+    "journalShort": "Nat. Synth.",
+    "year": 2026,
+    "volume": "5",
+    "issue": "6",
+    "pages": "835\u2013845",
+    "doi": "10.1038/s44160-026-01003-w",
+    "careerStage": "phd",
+    "themes": ["cn-coupling"],
+    "openAccess": {
+      "status": "green",
+      "url": "https://chemrxiv.org/engage/chemrxiv/article-details/689e87b7728bf9025e885411"
+    },
+    "preprint": {
+      "source": "ChemRxiv",
+      "doi": "10.26434/chemrxiv-2025-h81hq",
+      "license": null
+    },
+    "pmcid": null,
+    "links": {
+      "publisher": "https://www.nature.com/articles/s44160-026-01003-w"
+    }
+  },
+  {
+    "id": "zhang-2025-mie-chapter",
+    "title": "Reprogramming nonheme iron enzymes for abiotic alkene trifluoromethylazidation",
+    "authors": [
+      {
+        "given": "James G.",
+        "family": "Zhang",
+        "isSelf": true
+      },
+      {
+        "given": "Xiongyi",
+        "family": "Huang",
+        "corresponding": true
+      }
+    ],
+    "selfPosition": 1,
+    "authorCount": 2,
+    "journal": "Methods in Enzymology",
+    "journalShort": "Methods Enzymol.",
+    "bookTitle": "Artificial Metalloproteins",
+    "isbn": "9780443415739",
+    "year": 2025,
+    "volume": "720",
+    "issue": null,
+    "pages": "219\u2013237",
+    "doi": "10.1016/bs.mie.2025.06.041",
+    "careerStage": "phd",
+    "type": "book-chapter",
+    "themes": ["trifluoromethylation"],
+    "openAccess": {
+      "status": "green",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13186632/"
+    },
+    "preprint": null,
+    "pmcid": "PMC13186632",
+    "links": {
+      "publisher": "https://www.sciencedirect.com/science/article/abs/pii/S0076687925002411",
+      "pmc": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13186632/"
+    }
+  },
+  {
+    "id": "venkatramani-2016-pincer-romp",
+    "title": "Trianionic Pincer Complexes of Niobium and Tantalum as Precatalysts for ROMP of Norbornene",
+    "authors": [
+      {
+        "given": "Sudarsan",
+        "family": "VenkatRamani"
+      },
+      {
+        "given": "Christopher D.",
+        "family": "Roland"
+      },
+      {
+        "given": "James G.",
+        "family": "Zhang",
+        "isSelf": true
+      },
+      {
+        "given": "Ion",
+        "family": "Ghiviriga"
+      },
+      {
+        "given": "Khalil A.",
+        "family": "Abboud"
+      },
+      {
+        "given": "Adam S.",
+        "family": "Veige",
+        "corresponding": true
+      }
+    ],
+    "selfPosition": 3,
+    "authorCount": 6,
+    "journal": "Organometallics",
+    "journalShort": "Organometallics",
+    "year": 2016,
+    "volume": "35",
+    "issue": "16",
+    "pages": "2675\u20132682",
+    "doi": "10.1021/acs.organomet.6b00421",
+    "careerStage": "undergrad",
+    "themes": ["organometallic-catalysis"],
+    "openAccess": {
+      "status": "closed",
+      "url": null
+    },
+    "preprint": null,
+    "pmcid": null,
+    "data": {
+      "type": "CCDC",
+      "id": "1505067",
+      "doi": "10.5517/ccdc.csd.cc1mj4kv",
+      "url": "https://www.ccdc.cam.ac.uk/structures/Search?Ccdcid=1505067"
+    },
+    "links": {
+      "publisher": "https://pubs.acs.org/doi/10.1021/acs.organomet.6b00421"
+    }
+  },
+  {
+    "id": "niu-2012-peptidomimetic-nanorods",
+    "title": "Nanorods Formed from a New Class of Peptidomimetics",
+    "authors": [
+      {
+        "given": "Youhong",
+        "family": "Niu"
+      },
+      {
+        "given": "Haifan",
+        "family": "Wu"
+      },
+      {
+        "given": "Rongfu",
+        "family": "Huang"
+      },
+      {
+        "given": "Qiao",
+        "family": "Qiao"
+      },
+      {
+        "given": "Frankie",
+        "family": "Costanza"
+      },
+      {
+        "given": "Xi-Sen",
+        "family": "Wang"
+      },
+      {
+        "given": "Yaogang",
+        "family": "Hu"
+      },
+      {
+        "given": "Mohamad Nassir",
+        "family": "Amin"
+      },
+      {
+        "given": "Anh-My",
+        "family": "Nguyen"
+      },
+      {
+        "given": "James",
+        "family": "Zhang",
+        "isSelf": true
+      },
+      {
+        "given": "Edward",
+        "family": "Haller"
+      },
+      {
+        "given": "Shengqian",
+        "family": "Ma"
+      },
+      {
+        "given": "Xiao",
+        "family": "Li"
+      },
+      {
+        "given": "Jianfeng",
+        "family": "Cai",
+        "corresponding": true
+      }
+    ],
+    "selfPosition": 10,
+    "authorCount": 14,
+    "journal": "Macromolecules",
+    "journalShort": "Macromolecules",
+    "year": 2012,
+    "volume": "45",
+    "issue": "18",
+    "pages": "7350\u20137355",
+    "doi": "10.1021/ma3015992",
+    "careerStage": "pre-college",
+    "themes": [],
+    "openAccess": {
+      "status": "closed",
+      "url": null
+    },
+    "preprint": null,
+    "pmcid": null,
+    "provenanceNote": "Family-confirmed (pre-college research, Cai lab, University of South Florida). No ORCID on the paper; pending James's own confirmation. See research/VERIFICATION.md.",
+    "links": {
+      "publisher": "https://pubs.acs.org/doi/10.1021/ma3015992"
+    }
+  }
+]

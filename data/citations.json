@@ -1,0 +1,14 @@
+{
+  "source": "OpenAlex",
+  "fetchedAt": "2026-11-28",
+  "note": "Citation counts fetched from OpenAlex by DOI at build/sync time. Counts are a snapshot and will lag the live databases.",
+  "counts": {
+    "10.1021/jacs.4c14310": 65,
+    "10.1021/jacs.4c18532": 28,
+    "10.1126/science.adt5986": 38,
+    "10.1038/s44160-026-01003-w": 19,
+    "10.1016/bs.mie.2025.06.041": 0,
+    "10.1021/acs.organomet.6b00421": 29,
+    "10.1021/ma3015992": 25
+  }
+}

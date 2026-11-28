@@ -1,0 +1,16 @@
+---
+// Renders a molecular formula with numeric subscripts. Charge markers (+ / -)
+// are kept as superscripts.
+export interface Props {
+  formula: string;
+  label?: string;
+}
+const { formula, label } = Astro.props;
+const tokens = formula.match(/[A-Z][a-z]?|\d+|[+-]/g) ?? [formula];
+---
+
+<span class="formula" aria-label={label ?? formula}>
+  {tokens.map((t) =>
+    /^\d+$/.test(t) ? <sub>{t}</sub> : /^[+-]$/.test(t) ? <sup>{t}</sup> : <span>{t}</span>
+  )}
+</span>

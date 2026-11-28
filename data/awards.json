@@ -1,0 +1,29 @@
+{
+  "awards": [
+    {
+      "id": "buhle-2024",
+      "name": "Emmett and Elsie Buhle Fund",
+      "institution": "Johns Hopkins University",
+      "year": 2024,
+      "evidence": "Listed in Prof. Xiongyi Huang's curriculum vitae (mentorship and awards section)."
+    }
+  ],
+  "patents": [
+    {
+      "id": "wo2023225030",
+      "title": "Biocatalytic Use of Nonheme Iron Proteins for Molecular Functionalization",
+      "numbers": ["WO 2023/225030 A2", "US 2025/0263677 A1"],
+      "inventors": [
+        "Xiongyi Huang",
+        "Anthony J. Huls",
+        "Qun Zhao",
+        "Jinyan Rui",
+        "Zhenhong Chen",
+        "James Zhang"
+      ],
+      "assignee": "The Johns Hopkins University",
+      "priorityDate": "2022-05-17",
+      "url": "https://patents.google.com/patent/WO2023225030A2/en"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "groups": [
+    {
+      "id": "protein-engineering",
+      "label": "Enzyme engineering & biocatalysis",
+      "skills": [
+        {
+          "name": "Directed evolution",
+          "evidence": [
+            "zhang-2024-cf3-radicals",
+            "zhang-2025-oxytrifluoromethylation",
+            "shen-2025-cn-coupling"
+          ]
+        },
+        {
+          "name": "High-throughput screening (Staudinger-ligation assay)",
+          "evidence": ["zhang-2025-mie-chapter"]
+        },
+        {
+          "name": "Metalloprotein reconstitution (metal substitution)",
+          "evidence": ["zhang-2025-oxytrifluoromethylation", "shen-2025-cn-coupling"]
+        },
+        { "name": "Protein expression & purification", "evidence": ["zhang-2025-mie-chapter"] },
+        { "name": "Analytical-scale biotransformations", "evidence": ["zhang-2025-mie-chapter"] }
+      ]
+    },
+    {
+      "id": "synthesis",
+      "label": "Synthesis & catalysis",
+      "skills": [
+        {
+          "name": "Organofluorine synthesis",
+          "evidence": ["zhang-2024-cf3-radicals", "zhang-2025-oxytrifluoromethylation"]
+        },
+        {
+          "name": "Photoredox / photobiocatalysis",
+          "evidence": ["shen-2025-cn-coupling", "wang-2026-cs-coupling"]
+        },
+        { "name": "Organometallic synthesis", "evidence": ["venkatramani-2016-pincer-romp"] },
+        {
+          "name": "Ring-opening metathesis polymerization",
+          "evidence": ["venkatramani-2016-pincer-romp"]
+        }
+      ]
+    },
+    {
+      "id": "analytical",
+      "label": "Analytical & structural",
+      "skills": [
+        { "name": "GC-MS", "evidence": ["zhang-2025-mie-chapter"] },
+        { "name": "HRMS", "evidence": ["zhang-2024-cf3-radicals"] },
+        {
+          "name": "Chiral chromatography (enantiomeric analysis)",
+          "evidence": ["zhang-2025-oxytrifluoromethylation"]
+        },
+        {
+          "name": "Single-crystal X-ray crystallography",
+          "evidence": ["venkatramani-2016-pincer-romp"]
+        }
+      ]
+    }
+  ]
+}
