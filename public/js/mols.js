@@ -92,8 +92,9 @@
     if (!n) {
       n = document.createElement('p');
       n.className = 'mol3d-note fig-caption';
-      var actions = btn.closest('.mol-actions');
+      var actions = btn.closest('.mol-links');
       if (actions) actions.after(n);
+      else card.querySelector('.mol-body, .molecule').appendChild(n);
     }
     n.textContent = msg;
   }

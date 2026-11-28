@@ -8,7 +8,7 @@ test('enzyme scaffold 3D viewer loads without console errors', async ({ page }) 
   page.on('pageerror', (e) => errors.push(e.message));
 
   await page.goto('/');
-  await page.locator('#scaffolds').scrollIntoViewIfNeeded();
+  await page.locator('#aohms').scrollIntoViewIfNeeded();
 
   const viewer = page.locator('#aohms [data-viewer3d]');
   // Autoloads on scroll; wait until it finishes one way or the other.

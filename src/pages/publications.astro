@@ -1,13 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import SectionHeader from '../components/SectionHeader.astro';
 import PublicationItem from '../components/PublicationItem.astro';
 import { publicationsByYear, themes, citations } from '../lib/data';
-import { markerLegend } from '../lib/citation';
 
 const years = [...new Set(publicationsByYear.map((p) => p.year))].sort((a, b) => b - a);
 const stages = [
-  { id: 'phd', label: 'PhD' },
+  { id: 'phd', label: 'Doctoral' },
   { id: 'undergrad', label: 'Undergraduate' },
   { id: 'pre-college', label: 'Pre-college' },
 ];
@@ -27,85 +25,78 @@ const scholarlyLd = publicationsByYear.map((p) => ({
 
 <Base
   title="Publications"
-  description="Peer-reviewed publications, preprints, and patents by James G. Zhang, with ACS-style citations and live citation counts."
+  description="Peer-reviewed publications, preprints, and a patent by James G. Zhang, with ACS-style citations and live citation counts."
   jsonLd={scholarlyLd}
 >
   <section class="section">
-    <div class="container">
-      <SectionHeader
-        eyebrow="Record"
-        title="Publications"
-        level={1}
-        lede="ACS-style citations; his name in bold. Citation counts are pulled from OpenAlex at build time and are a dated snapshot."
-      />
+    <div class="page">
+      <header class="head">
+        <h2>
+          <span class="n">§</span>Publications
+        </h2>
+        <p class="lede">
+          His name in bold. Citation counts are drawn from OpenAlex and are a snapshot taken on{' '}
+          {citations.fetchedAt}.
+        </p>
+      </header>
 
-      <div class="pub-legend">
-        {markerLegend.map((m) => (
-          <span>
-            <sup class="marker">{m.symbol}</sup> {m.meaning}
-          </span>
-        ))}
-        <span class="pub-legend-src">Counts via OpenAlex, {citations.fetchedAt}.</span>
-      </div>
+      <p class="legend">
+        <span class="marker">†</span> equal contribution &nbsp;·&nbsp;
+        <span class="marker">*</span> corresponding author
+      </p>
 
       <form class="filters" id="pub-filters" aria-label="Filter publications">
         <fieldset>
-          <legend>Career stage</legend>
-          <div class="chips" role="group">
+          <legend>Stage</legend>
+          <button
+            type="button"
+            class="chip is-active"
+            data-filter="stage"
+            data-value="all"
+            aria-pressed="true"
+          >
+            All
+          </button>
+          {stages.map((s) => (
             <button
               type="button"
-              class="chip is-active"
+              class="chip"
               data-filter="stage"
-              data-value="all"
-              aria-pressed="true"
+              data-value={s.id}
+              aria-pressed="false"
             >
-              All
+              {s.label}
             </button>
-            {stages.map((s) => (
-              <button
-                type="button"
-                class="chip"
-                data-filter="stage"
-                data-value={s.id}
-                aria-pressed="false"
-              >
-                {s.label}
-              </button>
-            ))}
-          </div>
+          ))}
         </fieldset>
-
         <fieldset>
           <legend>Theme</legend>
-          <div class="chips" role="group">
+          <button
+            type="button"
+            class="chip is-active"
+            data-filter="theme"
+            data-value="all"
+            aria-pressed="true"
+          >
+            All
+          </button>
+          {themes.map((t) => (
             <button
               type="button"
-              class="chip is-active"
+              class="chip"
               data-filter="theme"
-              data-value="all"
-              aria-pressed="true"
+              data-value={t.id}
+              aria-pressed="false"
             >
-              All
+              {t.title}
             </button>
-            {themes.map((t) => (
-              <button
-                type="button"
-                class="chip"
-                data-filter="theme"
-                data-value={t.id}
-                aria-pressed="false"
-              >
-                {t.title.replace(/^Early roots: /, '')}
-              </button>
-            ))}
-          </div>
+          ))}
         </fieldset>
-
-        <div class="filters-row">
+        <fieldset class="row">
           <label class="field">
             <span>Year</span>
             <select data-filter="year" data-value="all">
-              <option value="all">All years</option>
+              <option value="all">All</option>
               {years.map((y) => (
                 <option value={y}>{y}</option>
               ))}
@@ -115,16 +106,16 @@ const scholarlyLd = publicationsByYear.map((p) => ({
             <input type="checkbox" data-filter="first" />
             <span>First / co-first author only</span>
           </label>
-        </div>
+        </fieldset>
       </form>
 
       <p class="result-count" id="pub-count" aria-live="polite"></p>
 
-      <div class="pub-list" id="pub-list">
+      <ol class="refs pub-list" id="pub-list">
         {publicationsByYear.map((p) => (
           <PublicationItem pub={p} />
         ))}
-      </div>
+      </ol>
       <p class="no-results" id="pub-empty" hidden>
         No publications match these filters.
       </p>
@@ -134,110 +125,101 @@ const scholarlyLd = publicationsByYear.map((p) => ({
   <script is:inline src="/js/pubs-filter.js" defer></script>
 
   <style>
-    .pub-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-      margin-bottom: 1.3rem;
-    }
-    .marker {
-      color: var(--marker);
-      font-weight: 600;
-    }
-    .pub-legend-src {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
+    .legend {
+      font-size: 0.92rem;
+      color: var(--ink-2);
+      margin: 0 0 1.4rem;
     }
     .filters {
       display: grid;
-      gap: 1rem;
-      padding: 1.1rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-      margin-bottom: 1.2rem;
+      gap: 0.9rem;
+      padding: 1.1rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 1.4rem;
     }
     .filters fieldset {
-      border: none;
+      border: 0;
       margin: 0;
       padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.1rem 0.9rem;
     }
     .filters legend {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 0.5rem;
-    }
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
+      float: left;
+      width: 100%;
+      font-variant: all-small-caps;
+      letter-spacing: 0.04em;
+      color: var(--ink-3);
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
     }
     .chip {
-      font-size: 0.82rem;
-      padding: 0.35rem 0.7rem;
-      border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink-soft);
+      font-family: var(--serif);
+      font-size: 1rem;
+      background: transparent;
+      border: 0;
+      padding: 0.1rem 0;
       cursor: pointer;
+      color: var(--ink-3);
+      text-decoration: none;
+    }
+    .chip:hover {
+      color: var(--accent-ink);
     }
     .chip.is-active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
     }
-    :root[data-theme='dark'] .chip.is-active {
-      color: #06201d;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme='light']) .chip.is-active {
-        color: #06201d;
-      }
-    }
-    .filters-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.2rem;
-      align-items: center;
+    .filters .row {
+      gap: 1.6rem;
+      margin-top: 0.3rem;
     }
     .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-      font-size: 0.8rem;
-      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      color: var(--ink-3);
     }
     .field select {
       font: inherit;
-      font-size: 0.9rem;
       color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-sm);
-      padding: 0.4rem 0.6rem;
+      background: var(--paper);
+      border: 0;
+      border-bottom: 1px solid var(--rule-strong);
+      padding: 0.1rem 0.2rem;
     }
     .switch {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.9rem;
-      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.4rem;
+      font-size: 0.95rem;
+      color: var(--ink-2);
       cursor: pointer;
     }
     .result-count {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--ink-muted);
-      margin: 0 0 0.5rem;
+      font-size: 0.86rem;
+      color: var(--ink-3);
+      margin: 0 0 0.8rem;
+      font-variant: all-small-caps;
+      letter-spacing: 0.03em;
+    }
+    .pub-list > li {
+      padding: 1.1rem 0;
+      margin-bottom: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .pub-list > li::before {
+      top: 1.15rem;
     }
     .no-results {
       padding: 2rem 0;
-      color: var(--ink-muted);
+      color: var(--ink-3);
     }
   </style>
 </Base>

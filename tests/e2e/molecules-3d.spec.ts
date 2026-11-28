@@ -25,7 +25,7 @@ test('falls back to 2D when the 3D source is unavailable', async ({ page }) => {
     timeout: 20_000,
   });
   // The 2D structure is still in the DOM.
-  await expect(card.locator('.structure')).toHaveCount(1);
+  await expect(card.locator('.struct')).toHaveCount(1);
 });
 
 test('falls back when WebGL is disabled', async ({ page }) => {
