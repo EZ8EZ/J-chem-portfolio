@@ -1,6 +1,6 @@
 {
   "source": "OpenAlex",
-  "fetchedAt": "2026-11-28",
+  "fetchedAt": "2026-11-30",
   "note": "Citation counts fetched from OpenAlex by DOI at build/sync time. Counts are a snapshot and will lag the live databases.",
   "counts": {
     "10.1021/jacs.4c14310": 65,

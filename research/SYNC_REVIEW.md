@@ -1,6 +1,6 @@
 # Sync review — candidate new works
 
-Generated 2026-11-28 by `npm run sync:pubs` from OpenAlex author A5027726925.
+Generated 2026-11-30 by `npm run sync:pubs` from OpenAlex author A5027726925.
 
 These DOIs are attached to James's OpenAlex profile but are **not yet** in
 `data/publications.json`. OpenAlex auto-merges by name and can attach the wrong
