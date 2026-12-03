@@ -1,6 +1,7 @@
 ---
 import StructureFigure from './StructureFigure.astro';
 import Formula from './Formula.astro';
+import ChemText from './ChemText.astro';
 import type { Molecule } from '../lib/schema';
 import { publicationsById } from '../lib/data';
 
@@ -46,7 +47,9 @@ const roleLabel: Record<string, string> = {
     <h3>
       {molecule.name} <span class="mol-role sc">{roleLabel[molecule.role] ?? molecule.role}</span>
     </h3>
-    <p class="mol-desc">{molecule.description}</p>
+    <p class="mol-desc">
+      <ChemText text={molecule.description} />
+    </p>
     <p class="mol-data">
       <Formula formula={molecule.formula} />, exact mass{' '}
       <span class="lnum">{molecule.exactMass}</span> ·

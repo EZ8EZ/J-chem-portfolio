@@ -1,5 +1,6 @@
 ---
 import type { Publication } from '../lib/schema';
+import ChemText from './ChemText.astro';
 import { citationAuthors } from '../lib/citation';
 import { citationCount, citations, moleculesForPaper } from '../lib/data';
 
@@ -54,7 +55,7 @@ if (pub.data) links.push({ href: pub.data.url, label: `data, ${pub.data.type} ${
         {i < authors.length - 1 ? '; ' : '. '}
       </>
     ))}
-    {pub.title}. <i>{pub.journalShort}</i> <b class="lnum">{pub.year}</b>
+    <ChemText text={pub.title} />. <i>{pub.journalShort}</i> <b class="lnum">{pub.year}</b>
     {pub.volume ? (
       <>
         , <i class="lnum">{pub.volume}</i>

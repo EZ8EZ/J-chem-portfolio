@@ -1,5 +1,6 @@
 ---
 import Viewer3D from './Viewer3D.astro';
+import ChemText from './ChemText.astro';
 import { enzymes, publicationsById } from '../lib/data';
 
 export interface Props {
@@ -62,8 +63,8 @@ const { startFig = 1 } = Astro.props;
           <b>
             {e.name} ({e.abbrev})
           </b>{' '}
-          from <i>{e.organism}</i>. {e.role} Rainbow cartoon colored N→C terminus; the {metalLede}{' '}
-          center is marked. Crystal structure{' '}
+          from <i>{e.organism}</i>. <ChemText text={e.role} /> Rainbow cartoon colored N→C terminus;
+          the {metalLede} center is marked. Crystal structure{' '}
           <a href={e.pdbUrl} rel="noopener">
             PDB {e.pdbId}
           </a>{' '}
