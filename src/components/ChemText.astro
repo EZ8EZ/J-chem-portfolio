@@ -1,0 +1,25 @@
+---
+// Renders prose that contains inline chemical notation with correct
+// subscripts and superscripts, while keeping the source data plain ASCII
+// (so DOIs, JSON-LD, search indexing, and copy-paste stay intact).
+//
+// Deliberately scoped to the exact tokens that occur in this site's copy,
+// rather than a broad formula parser, so it can never touch a year, an
+// oxidation state like Fe(II), a PDB id, or a verbatim citation string:
+//   CF3  -> CF with subscript 3   (trifluoromethyl group)
+//   sp2  -> sp with superscript 2 (hybridization)
+//   sp3  -> sp with superscript 3
+export interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+
+const html = text
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/CF3/g, 'CF<sub>3</sub>')
+  .replace(/\bsp([23])\b/g, 'sp<sup>$1</sup>');
+---
+
+<Fragment set:html={html} />

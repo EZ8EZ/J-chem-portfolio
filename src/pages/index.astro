@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import EnzymeScaffolds from '../components/EnzymeScaffolds.astro';
 import StructureFigure from '../components/StructureFigure.astro';
 import Formula from '../components/Formula.astro';
+import ChemText from '../components/ChemText.astro';
 import {
   profile,
   themes,
@@ -128,7 +129,8 @@ function roleOf(p: (typeof selected)[number]) {
                 {t.title}
               </h3>
               <p>
-                {t.question} {t.approach} {t.result}
+                <ChemText text={t.question} /> <ChemText text={t.approach} />{' '}
+                <ChemText text={t.result} />
               </p>
             </div>
             <aside class="leaf-aside">
