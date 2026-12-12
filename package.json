@@ -27,10 +27,10 @@
   },
   "dependencies": {
     "3dmol": "^3.0.0",
-    "@astrojs/sitemap": "3.7.6",
-    "@fontsource-variable/stix-two-text": "5.3.0",
-    "@fontsource/ibm-plex-mono": "5.3.0",
-    "astro": "7.4.13"
+    "@astrojs/sitemap": "3.7.7",
+    "@fontsource-variable/stix-two-text": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "astro": "7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
