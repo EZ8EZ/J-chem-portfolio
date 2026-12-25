@@ -7,6 +7,7 @@ const pages = [
   { path: '/', name: 'home' },
   { path: '/publications', name: 'publications' },
   { path: '/molecules', name: 'molecules' },
+  { path: '/quiz', name: 'quiz' },
 ];
 
 for (const p of pages) {

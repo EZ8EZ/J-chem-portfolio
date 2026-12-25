@@ -1,0 +1,582 @@
+---
+import Base from '../layouts/Base.astro';
+import { quiz } from '../data/quiz';
+
+const n = quiz.questions.length;
+const tierLabel: Record<string, { en: string; zh: string }> = {
+  warmup: { en: 'Warm-up', zh: '热身' },
+  core: { en: 'Core', zh: '核心' },
+  challenge: { en: 'Challenge', zh: '进阶' },
+};
+---
+
+<Base
+  title="Quiz"
+  description="A short bilingual chemistry quiz on the science behind James G. Zhang's research: enzyme engineering, radical trifluoromethylation, photobiocatalysis, and organometallic catalysis."
+>
+  <section class="section">
+    <div class="page">
+      <div class="quiz" id="quiz-root" data-lang="both">
+        <header class="head">
+          <h2>
+            <span class="n">§</span>
+            <span class="lang-en">Research quiz</span>
+            <span class="lang-zh">科研知识测验</span>
+          </h2>
+          <p class="lede">
+            <span class="lang-en">{quiz.meta.intro.en}</span>
+            <span class="lang-zh">{quiz.meta.intro.zh}</span>
+          </p>
+        </header>
+
+        <div class="quiz-langbar" role="group" aria-label="Language / 语言">
+          <span class="quiz-langbar-key sc">Language / 语言</span>
+          <button type="button" class="qchip" data-lang-set="en" aria-pressed="false">
+            English
+          </button>
+          <button type="button" class="qchip" data-lang-set="zh" aria-pressed="false">
+            中文
+          </button>
+          <button type="button" class="qchip is-active" data-lang-set="both" aria-pressed="true">
+            English · 中文
+          </button>
+        </div>
+
+        <div class="quiz-intro" id="quiz-intro">
+          <p class="quiz-note">
+            <span class="lang-en">{quiz.meta.note.en}</span>
+            <span class="lang-zh">{quiz.meta.note.zh}</span>
+          </p>
+          <p class="quiz-meta">
+            <span class="lang-en">{n} questions · about 5 minutes</span>
+            <span class="lang-zh">{n} 题 · 约 5 分钟</span>
+          </p>
+          <p class="quiz-best" id="quiz-best" hidden></p>
+          <button type="button" class="btn btn-primary quiz-begin" id="quiz-begin">
+            <span class="lang-en">Begin</span>
+            <span class="lang-zh">开始</span>
+          </button>
+          <p class="quiz-privacy">
+            <span class="lang-en">Scores are saved only in this browser (local leaderboard).</span>
+            <span class="lang-zh">成绩仅保存在本浏览器中（本地排行榜）。</span>
+          </p>
+        </div>
+
+        <div class="quiz-stage" id="quiz-stage" hidden aria-live="polite"></div>
+
+        <noscript>
+          <div class="quiz-fallback">
+            <p class="quiz-note">
+              <span class="lang-en">
+                The interactive quiz needs JavaScript. Here are the questions and answers to read
+                through.
+              </span>
+              <span class="lang-zh">互动测验需要 JavaScript。以下是题目与答案，供阅读。</span>
+            </p>
+            <ol class="quiz-fallback-list">
+              {quiz.questions.map((q) => {
+                const correct =
+                  q.kind === 'mc'
+                    ? (q.options?.find((o) => o.id === q.answer[0])?.label ?? { en: '', zh: '' })
+                    : { en: q.answer[0], zh: q.answer[0] };
+                return (
+                  <li>
+                    <p class="quiz-context">
+                      <span class="lang-en">{q.context.en}</span>
+                      <span class="lang-zh">{q.context.zh}</span>
+                    </p>
+                    <p class="quiz-q">
+                      <span class="lang-en">{q.prompt.en}</span>
+                      <span class="lang-zh">{q.prompt.zh}</span>
+                    </p>
+                    <details>
+                      <summary>
+                        <span class="lang-en">Show answer</span>
+                        <span class="lang-zh">显示答案</span>
+                      </summary>
+                      <p class="quiz-answer">
+                        <span class="lang-en">
+                          Answer: {correct.en}. {q.explanation.en}
+                        </span>
+                        <span class="lang-zh">
+                          答案：{correct.zh}。{q.explanation.zh}
+                        </span>
+                      </p>
+                      {q.cite && (
+                        <p class="quiz-cite">
+                          <a href={q.cite.href} rel="noopener">
+                            {q.cite.label}
+                          </a>
+                        </p>
+                      )}
+                    </details>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </noscript>
+      </div>
+    </div>
+  </section>
+
+  <script
+    is:inline
+    type="application/json"
+    id="quiz-data"
+    set:html={JSON.stringify({ ...quiz, tierLabel })}
+  />
+  <script is:inline src="/js/quiz.js" defer></script>
+
+  <style is:global>
+    /* ---- Research quiz: an interactive tab inside the monograph site.
+       Global (namespaced under .quiz) because quiz.js injects question DOM at
+       runtime, which would not match Astro's scoped selectors. Shipped only on
+       this page.
+       Cohesive with the site palette (paper, oxblood accent, STIX + Plex Mono),
+       but with restrained card/app treatment and semantic good/warn colors that
+       are kept separate from the oxblood accent. Layout: a single centered
+       column; one question card at a time. ---- */
+    .quiz {
+      --good: #1b7a4b;
+      --good-bg: #e9f3ec;
+      --warn: #8a5a12;
+      --warn-bg: #f5eddc;
+      --card: var(--surface);
+      max-width: 44rem;
+      margin-inline: auto;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme='light']) .quiz {
+        --good: #6cc492;
+        --good-bg: #16261d;
+        --warn: #d6a24e;
+        --warn-bg: #2a2212;
+      }
+    }
+    :root[data-theme='dark'] .quiz {
+      --good: #6cc492;
+      --good-bg: #16261d;
+      --warn: #d6a24e;
+      --warn-bg: #2a2212;
+    }
+
+    /* Language toggle ------------------------------------------------------ */
+    .quiz .lang-en,
+    .quiz .lang-zh {
+      display: block;
+    }
+    .quiz[data-lang='en'] .lang-zh {
+      display: none;
+    }
+    .quiz[data-lang='zh'] .lang-en {
+      display: none;
+    }
+    .quiz[data-lang='both'] .lang-zh {
+      color: var(--ink-3);
+      margin-top: 0.15rem;
+    }
+    /* In single-language mode a lone span should not force a block break mid-line */
+    .quiz[data-lang='en'] .lang-en,
+    .quiz[data-lang='zh'] .lang-zh {
+      display: inline;
+    }
+    /* Inline bilingual labels (buttons, verdicts): stay on one line. */
+    .quiz .li.lang-en,
+    .quiz .li.lang-zh {
+      display: inline;
+    }
+    .quiz[data-lang='both'] .li.lang-zh {
+      margin-top: 0;
+      color: inherit;
+    }
+    .quiz[data-lang='both'] .li.lang-zh::before {
+      content: ' · ';
+      opacity: 0.6;
+    }
+
+    .quiz-langbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.3rem 0.9rem;
+      padding: 0.9rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 1.6rem;
+    }
+    .quiz-langbar-key {
+      color: var(--ink-3);
+      margin-right: 0.3rem;
+    }
+    .qchip {
+      font-family: var(--serif);
+      font-size: 1rem;
+      background: transparent;
+      border: 0;
+      padding: 0.2rem 0;
+      cursor: pointer;
+      color: var(--ink-3);
+    }
+    .qchip:hover {
+      color: var(--accent-ink);
+    }
+    .qchip.is-active {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
+    }
+
+    /* Intro ---------------------------------------------------------------- */
+    .quiz-note {
+      color: var(--ink-2);
+    }
+    .quiz-meta {
+      font-variant: all-small-caps;
+      letter-spacing: 0.03em;
+      color: var(--ink-3);
+    }
+    .quiz-best {
+      font-variant: all-small-caps;
+      letter-spacing: 0.03em;
+      color: var(--accent-ink);
+    }
+    .quiz-begin {
+      margin: 0.6rem 0 0.8rem;
+      font-size: 1.05rem;
+    }
+    .quiz-privacy {
+      font-size: 0.82rem;
+      color: var(--ink-3);
+      margin: 0;
+    }
+
+    /* Progress ------------------------------------------------------------- */
+    .quiz-progress {
+      margin-bottom: 1.4rem;
+    }
+    .quiz-progress-track {
+      height: 6px;
+      background: var(--rule);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .quiz-progress-text {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      font-variant: all-small-caps;
+      letter-spacing: 0.03em;
+      font-size: 0.9rem;
+      color: var(--ink-3);
+      margin: 0.5rem 0 0;
+    }
+    .quiz-score-num {
+      font-feature-settings: 'lnum', 'tnum';
+      color: var(--ink);
+    }
+
+    /* Question card -------------------------------------------------------- */
+    .quiz-card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 1.4rem 1.5rem 1.5rem;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .quiz-card {
+        animation: quiz-rise 0.3s ease both;
+      }
+    }
+    @keyframes quiz-rise {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    .quiz-tier {
+      font-variant: all-small-caps;
+      letter-spacing: 0.06em;
+      font-size: 0.82rem;
+      color: var(--accent);
+      margin: 0 0 0.6rem;
+    }
+    .quiz-context {
+      color: var(--ink-2);
+      font-size: 0.98rem;
+      border-left: 2px solid var(--rule-strong);
+      padding-left: 0.9rem;
+      margin: 0 0 1rem;
+    }
+    .quiz-q {
+      font-size: 1.22rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0 0 1.1rem;
+    }
+    .quiz-q:focus {
+      outline: none;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 0.6rem;
+      margin-bottom: 1.1rem;
+    }
+    .quiz-opt {
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      border-radius: 7px;
+      padding: 0.75rem 0.9rem;
+      cursor: pointer;
+      transition:
+        border-color 0.15s ease,
+        background 0.15s ease;
+    }
+    .quiz-opt:hover:not([disabled]) {
+      border-color: var(--accent);
+    }
+    .quiz-opt[aria-pressed='true'] {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .quiz-opt[disabled] {
+      cursor: default;
+    }
+    .quiz-opt-mark {
+      flex: 0 0 auto;
+      width: 1.6rem;
+      height: 1.6rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--rule-strong);
+      border-radius: 50%;
+      font-size: 0.85rem;
+      font-feature-settings: 'lnum';
+      color: var(--ink-2);
+    }
+    .quiz-opt[aria-pressed='true'] .quiz-opt-mark {
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .quiz-opt.is-correct {
+      border-color: var(--good);
+      background: var(--good-bg);
+    }
+    .quiz-opt.is-correct .quiz-opt-mark {
+      border-color: var(--good);
+      color: var(--good);
+    }
+    .quiz-opt.is-wrong {
+      border-color: var(--warn);
+      background: var(--warn-bg);
+    }
+    .quiz-opt.is-wrong .quiz-opt-mark {
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+    .quiz-opt-text {
+      flex: 1 1 auto;
+    }
+
+    /* Fill-in input */
+    .quiz-fill {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.1rem;
+    }
+    .quiz-fill input {
+      flex: 1 1 14rem;
+      font: inherit;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      border-radius: 7px;
+      padding: 0.6rem 0.8rem;
+    }
+    .quiz-fill input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    /* Feedback ------------------------------------------------------------- */
+    .quiz-feedback {
+      margin: 1.1rem 0 0;
+      padding: 0.9rem 1rem;
+      border-left: 3px solid var(--rule-strong);
+      background: var(--paper);
+      border-radius: 0 6px 6px 0;
+    }
+    .quiz-feedback[data-correct='true'] {
+      border-left-color: var(--good);
+    }
+    .quiz-feedback[data-correct='false'] {
+      border-left-color: var(--warn);
+    }
+    .quiz-verdict {
+      font-weight: 600;
+      margin: 0 0 0.4rem;
+    }
+    .quiz-feedback[data-correct='true'] .quiz-verdict {
+      color: var(--good);
+    }
+    .quiz-feedback[data-correct='false'] .quiz-verdict {
+      color: var(--warn);
+    }
+    .quiz-explain {
+      margin: 0 0 0.5rem;
+      font-size: 0.98rem;
+      color: var(--ink-2);
+    }
+    .quiz-cite {
+      margin: 0;
+      font-size: 0.82rem;
+    }
+    .quiz-cite a {
+      font-variant: all-small-caps;
+      letter-spacing: 0.02em;
+    }
+
+    /* Results -------------------------------------------------------------- */
+    .quiz-results-score {
+      font-size: 3rem;
+      font-weight: 600;
+      font-feature-settings: 'lnum', 'tnum';
+      line-height: 1;
+      margin: 0.2rem 0 0.3rem;
+    }
+    .quiz-results-score small {
+      font-size: 1.3rem;
+      color: var(--ink-3);
+    }
+    .quiz-results-msg {
+      font-size: 1.15rem;
+      color: var(--ink-2);
+      margin: 0 0 1.4rem;
+    }
+    .quiz-review {
+      margin: 0 0 1.6rem;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--rule);
+    }
+    .quiz-review li {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.95rem;
+      display: flex;
+      gap: 0.7rem;
+      align-items: baseline;
+    }
+    .quiz-review-mark {
+      flex: 0 0 auto;
+      font-weight: 700;
+    }
+    .quiz-review li.ok .quiz-review-mark {
+      color: var(--good);
+    }
+    .quiz-review li.no .quiz-review-mark {
+      color: var(--warn);
+    }
+    .quiz-review-body {
+      flex: 1 1 auto;
+    }
+    .quiz-review-ans {
+      color: var(--ink-3);
+    }
+
+    .quiz-board {
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 1.1rem 1.2rem;
+      margin: 0 0 1.6rem;
+      background: var(--card);
+    }
+    .quiz-board h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 0 0 0.8rem;
+    }
+    .quiz-saveform {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .quiz-saveform input {
+      flex: 1 1 10rem;
+      font: inherit;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      border-radius: 7px;
+      padding: 0.5rem 0.7rem;
+    }
+    .quiz-saveform input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .quiz-board table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .quiz-board th,
+    .quiz-board td {
+      text-align: left;
+      padding: 0.4rem 0.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .quiz-board td.num,
+    .quiz-board th.num {
+      text-align: right;
+      font-feature-settings: 'lnum', 'tnum';
+    }
+    .quiz-board tr.you td {
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+    .quiz-board-empty {
+      color: var(--ink-3);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+
+    @media (max-width: 560px) {
+      .quiz-card {
+        padding: 1.1rem 1.1rem 1.2rem;
+      }
+      .quiz-q {
+        font-size: 1.12rem;
+      }
+    }
+  </style>
+</Base>
