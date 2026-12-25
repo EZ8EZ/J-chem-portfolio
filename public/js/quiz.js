@@ -333,7 +333,7 @@
       return { en: 'A perfect score. Flawless reasoning.', zh: '满分。推理无懈可击。' };
     if (score >= Math.ceil(N * 0.8))
       return {
-        en: 'Excellent — a chemist’s command of the material.',
+        en: 'Excellent. A chemist’s command of the material.',
         zh: '出色——对内容有化学家级的把握。',
       };
     if (score >= Math.ceil(N * 0.6))
@@ -344,7 +344,7 @@
         zh: '基础扎实。读读解析再来一次。',
       };
     return {
-      en: 'A warm-up round — the explanations are the real payoff.',
+      en: 'A warm-up round. The explanations are the real payoff.',
       zh: '热身一轮——解析才是重点。',
     };
   }
@@ -491,7 +491,7 @@
         var tr = el('tr');
         if (justSaved.t != null && r.t === justSaved.t) tr.className = 'you';
         tr.appendChild(el('td', 'num', String(i + 1)));
-        tr.appendChild(el('td', null, r.name || '—'));
+        tr.appendChild(el('td', null, r.name || '–'));
         tr.appendChild(el('td', 'num', r.score + ' / ' + N));
         tbody.appendChild(tr);
       });

@@ -81,7 +81,7 @@ export const quiz: Quiz = {
       zh: '科研知识测验',
     },
     intro: {
-      en: 'Ten questions on the chemistry behind James G. Zhang’s research — enzyme engineering, radical trifluoromethylation, photobiocatalysis, and organometallic catalysis. Each question gives you the context you need; the reasoning is general organic, organometallic, and bioinorganic chemistry. A trained chemist can reach a perfect score by thinking it through.',
+      en: 'Ten questions on the chemistry behind James G. Zhang’s research: enzyme engineering, radical trifluoromethylation, photobiocatalysis, and organometallic catalysis. Each question gives you the context you need; the reasoning is general organic, organometallic, and bioinorganic chemistry. A trained chemist can reach a perfect score by thinking it through.',
       zh: '围绕 James G. Zhang 研究中的化学设计的十道题——酶工程、自由基三氟甲基化、光酶催化与有机金属催化。每题都给出所需背景；推理依据是普遍的有机、有机金属与生物无机化学。受过训练的化学家只要认真思考，就有望拿到满分。',
     },
     note: {
@@ -116,7 +116,7 @@ export const quiz: Quiz = {
       ],
       answer: ['a'],
       explanation: {
-        en: 'CF₃ is strongly electron-withdrawing, raises lipophilicity, and blocks oxidative (cytochrome P450) metabolism at that position — which is why it is such a common methyl bioisostere.',
+        en: 'CF₃ is strongly electron-withdrawing, raises lipophilicity, and blocks oxidative (cytochrome P450) metabolism at that position, which is why it is such a common methyl bioisostere.',
         zh: 'CF₃ 强吸电子，可提高亲脂性，并封闭该位点的氧化（细胞色素 P450）代谢，因此是常见的甲基生物电子等排体。',
       },
       cite: DOI.cf3,
@@ -156,7 +156,7 @@ export const quiz: Quiz = {
       ],
       answer: ['a'],
       explanation: {
-        en: 'Biological organofluorine is vanishingly rare — the C–F–forming fluorinase acting on fluoroacetate is the famous exception — and nothing in nature is known to make C–CF₃ bonds, so the activity has to be engineered into a scaffold.',
+        en: 'Biological organofluorine is vanishingly rare (the C–F–forming fluorinase acting on fluoroacetate is the famous exception), and nothing in nature is known to make C–CF₃ bonds, so the activity has to be engineered into a scaffold.',
         zh: '生物体中的有机氟极为罕见——作用于氟乙酸、形成 C–F 键的氟化酶是著名的例外——而自然界没有已知能形成 C–CF₃ 键的途径，因此这种活性必须通过工程改造引入到蛋白骨架中。',
       },
       cite: DOI.cf3,
@@ -196,7 +196,7 @@ export const quiz: Quiz = {
       ],
       answer: ['a'],
       explanation: {
-        en: 'Togni II is a benziodoxolone — a cyclic λ³-iodane (hypervalent iodine(III)) that delivers CF₃ under electrophilic or radical conditions.',
+        en: 'Togni II is a benziodoxolone, a cyclic λ³-iodane (hypervalent iodine(III)) that delivers CF₃ under electrophilic or radical conditions.',
         zh: 'Togni II 是一种苯并碘氧杂环戊酮（benziodoxolone），即环状 λ³-碘烷（高价碘(III)），在亲电或自由基条件下转移 CF₃。',
       },
       cite: DOI.cf3,
@@ -282,7 +282,7 @@ export const quiz: Quiz = {
       ],
       answer: ['a'],
       explanation: {
-        en: 'Directed evolution iterates mutagenesis and screening/selection; you can only enrich a function you can detect — “you get what you screen for.”',
+        en: 'Directed evolution iterates mutagenesis and screening/selection; you can only enrich a function you can detect: “you get what you screen for.”',
         zh: '定向进化是突变与筛选／选择的反复迭代；只有能被检测到的功能才可能被富集——“筛什么，得什么”。',
       },
       cite: DOI.cf3,
@@ -369,7 +369,7 @@ export const quiz: Quiz = {
       ],
       answer: ['a'],
       explanation: {
-        en: 'A kinetic resolution tops out at 50% yield. Here the open-shell benzylic carbon is configurationally labile, erasing the starting stereochemistry; the chiral active site then sets the new stereocenter, so both enantiomers of the racemate converge to one product — up to 100% in principle.',
+        en: 'A kinetic resolution tops out at 50% yield. Here the open-shell benzylic carbon is configurationally labile, erasing the starting stereochemistry; the chiral active site then sets the new stereocenter, so both enantiomers of the racemate converge to one product, up to 100% in principle.',
         zh: '动力学拆分的产率上限为 50%。此处开壳层的苄位碳构型不稳定，抹去了起始立体化学；随后手性活性位点确立新的立体中心，于是外消旋体的两种对映体汇聚到同一产物——原则上可达 100%。',
       },
       cite: DOI.cn,
@@ -464,7 +464,7 @@ export const quiz: Quiz = {
       ],
       answer: ['a'],
       explanation: {
-        en: 'ROMP runs on a metal alkylidene that undergoes [2+2] with the alkene to a metallacyclobutane, then retro-[2+2] to extend the chain. The thermodynamic driving force is relief of the monomer’s ring strain — norbornene is highly strained, which makes it an ideal ROMP monomer.',
+        en: 'ROMP runs on a metal alkylidene that undergoes [2+2] with the alkene to a metallacyclobutane, then retro-[2+2] to extend the chain. The thermodynamic driving force is relief of the monomer’s ring strain; norbornene is highly strained, which makes it an ideal ROMP monomer.',
         zh: 'ROMP 依赖金属亚烷基：它与烯烃发生 [2+2] 生成金属杂环丁烷，再经逆 [2+2] 延长链。热力学驱动力是释放单体的环张力——降冰片烯高度张力，因而是理想的 ROMP 单体。',
       },
       cite: DOI.romp,
